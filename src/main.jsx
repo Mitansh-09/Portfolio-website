@@ -12,6 +12,19 @@ const linkedin = 'https://www.linkedin.com/in/mitansh-dev-b07382372/';
 const email = 'mitanshdev09@gmail.com';
 const filters = ['All work', 'Systems', 'Web apps', 'Applied AI'];
 
+function trackPointer(event) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const surface = event.currentTarget;
+  const bounds = surface.getBoundingClientRect();
+  surface.style.setProperty('--pointer-x', Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
+  surface.style.setProperty('--pointer-y', Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)));
+}
+
+function clearPointer(event) {
+  event.currentTarget.style.removeProperty('--pointer-x');
+  event.currentTarget.style.removeProperty('--pointer-y');
+}
+
 function Outbound({ href, children, className = '' }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">
     {children} <span aria-hidden="true">↗</span>
@@ -46,8 +59,9 @@ function ProjectVisual({ project }) {
   }
 }
 
-function ProjectCard({ project, onDetails }) {
-  return <article className={`project-card project-${project.id}`}>
+function ProjectCard({ project, onDetails, order }) {
+  return <article className={`project-card project-${project.id}`} style={{ '--card-order': order }}
+    onPointerMove={trackPointer} onPointerLeave={clearPointer}>
     <ProjectVisual project={project} />
     <div className="card-body">
       <div className="card-title"><h3>{project.name}</h3><span className="project-type">{project.type}</span></div>
@@ -108,30 +122,21 @@ function ProjectDialog({ project, onClose }) {
 }
 
 function Hero() {
-  const image = useRef(null);
-  function moveArtwork(event) {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    image.current.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width - 0.5) * 22}px`);
-    image.current.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height - 0.5) * 22}px`);
-  }
-  function resetArtwork() {
-    image.current.style.setProperty('--mx', '0px');
-    image.current.style.setProperty('--my', '0px');
-  }
-
   return <section className="hero shell" aria-labelledby="hero-title">
     <div className="hero-copy">
       <p className="kicker role"><span /> Software developer · Chennai, India</p>
-      <h1 id="hero-title">Mitansh <em>Dev.</em></h1>
+      <h1 id="hero-title"><span>Mitansh</span> <em>Dev.</em></h1>
       <p className="hero-intro">I work on public-facing software at <strong>Madras High Court</strong> and build web systems and applied AI projects.</p>
       <div className="hero-actions">
         <a className="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
         <a className="byline-link" href="#experience">Experience <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div className="hero-art" onPointerMove={moveArtwork} onPointerLeave={resetArtwork}>
-      <img ref={image} src={asset('hero-sculpture.webp')} alt="" width="1060" height="1325" fetchPriority="high" />
+    <div className="hero-stage" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+      <div className="hero-art">
+        <img src={asset('hero-sculpture.webp')} alt="" width="1060" height="1325" fetchPriority="high" />
+        <div className="hero-orbits" aria-hidden="true"><i /><i /></div>
+      </div>
     </div>
   </section>;
 }
@@ -149,7 +154,7 @@ function Work({ onDetails }) {
       </div>
       <p className="sr-only" role="status">{visible.length} projects shown</p>
       <div className={`projects-grid ${filter === filters[0] ? 'all-projects' : ''}`}>
-        {visible.map((project) => <ProjectCard key={project.id} project={project} onDetails={onDetails} />)}
+        {visible.map((project, order) => <ProjectCard key={`${filter}-${project.id}`} project={project} order={order} onDetails={onDetails} />)}
       </div>
       <details className="archive">
         <summary>More live projects <span aria-hidden="true">+</span></summary>
@@ -235,6 +240,7 @@ function App() {
         </div>
         <Outbound href={github} className="nav-outbound">GitHub</Outbound>
       </nav>
+      <div className="scroll-progress" aria-hidden="true" />
     </header>
     <main id="main">
       <Hero />
