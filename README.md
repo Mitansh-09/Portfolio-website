@@ -1,16 +1,18 @@
-# Mitansh Dev · Portfolio website
+# Mitansh Dev · Portfolio
 
-A static personal site with an introduction, a skills overview, and contact links. The site is built with HTML and CSS and needs no build step.
+A React and Vite portfolio covering my software work at Madras High Court, project case studies, and hackathon achievements.
 
-## Run locally
+[Visit the live portfolio](https://mitansh-09.github.io/Portfolio-website/)
 
-Open `index.html` in your browser, or serve the repository folder with `python3 -m http.server 8000` and visit <http://localhost:8000>.
+## Local development
 
-## Selected work
+Requires Node.js 22.12 or newer.
 
-- [UndoWeb](https://github.com/Mitansh-09/UndoWeb) explores recovery from partial failures in simulated bookings.
-- [ResumeIQ](https://github.com/Mitansh-09/ResumeIQ) compares a résumé with a job description.
-- [QueueWise](https://github.com/Mitansh-09/queuewise) manages appointments and walk-ins in one live queue.
-- [PixelForge](https://github.com/Mitansh-09/PixelForge) edits and converts images in the browser.
+```sh
+npm ci
+npm run dev
+```
 
-[GitHub profile](https://github.com/Mitansh-09) · [LinkedIn](https://www.linkedin.com/in/mitansh-dev-b07382372/)
+Use the URL printed by Vite. Run `npm run build` to produce the static site in `dist/`, or `npm run preview` to preview that build.
+
+GitHub Actions builds and publishes `dist/` to GitHub Pages on pushes to `main`. The portfolio uses `/Portfolio-website/` as its public base path.
