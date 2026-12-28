@@ -13,6 +13,8 @@ npm ci
 npm run dev
 ```
 
-Use the URL printed by Vite. Run `npm run build` to produce the static site in `dist/`, or `npm run preview` to preview that build.
+Use the URL printed by Vite. Run `npm run build` to build into `dist/`, or `npm run preview` to preview that build.
 
-GitHub Actions builds and publishes `dist/` to GitHub Pages on pushes to `main`. The portfolio uses `/Portfolio-website/` as its public base path.
+## Publishing
+
+The site uses the existing GitHub Pages branch publishing configuration on `main`. After editing the source in `src/` or `public/`, run `npm run build:pages` and commit the updated generated files at the repository root. When Vite changes an asset filename, remove the previous hashed file if the generated HTML or CSS no longer uses it. GitHub Actions checks that the committed publication matches the build.
