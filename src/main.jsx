@@ -29,9 +29,8 @@ function ProjectVisual({ project }) {
         </div>
       </div>;
     case 'queue':
-      return <div className="card-visual visual-queue" aria-hidden="true">
-        <div className="queue-ticket"><small>Now serving</small><strong>01</strong></div>
-        <div className="queue-ticket next-ticket"><small>Up next</small><strong>02</strong></div>
+      return <div className="card-visual visual-queue">
+        <img src={asset('queuewise-customer.webp')} alt="QueueWise customer screen showing token 1 in the live queue" width="1150" height="650" loading="lazy" decoding="async" />
       </div>;
     default:
       return <div className={`card-visual mini-visual visual-${project.graphic}`} aria-hidden="true">
@@ -88,6 +87,13 @@ function ProjectDialog({ project, onClose }) {
       <h2 id="project-dialog-title">{project.name}</h2>
       <p className="dialog-lead">{project.summary}</p>
       {project.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {project.id === 'undo' && <figure className="dialog-video">
+        <video controls playsInline preload="none" poster={asset('undoweb-recovery.jpg')} width="566" height="820" aria-label="UndoWeb recovery walkthrough" aria-describedby="undo-video-description">
+          <source src={asset('undoweb-recovery.mp4')} type="video/mp4" />
+          <a href={asset('undoweb-recovery.mp4')}>Open the recovery video</a>
+        </video>
+        <figcaption id="undo-video-description">The shuttle times out. UndoWeb checks the original request and confirms the booking. The cancellation review shows a simulated $276 refund. The trip receipt shows which bookings went through.</figcaption>
+      </figure>}
       {project.id === 'queue' && <div className="dialog-images">
         <figure><img src={asset('queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /><figcaption>Customer view · token 1 waiting</figcaption></figure>
         <figure><img src={asset('queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /><figcaption>Staff view · token 1 checked in</figcaption></figure>
@@ -166,9 +172,9 @@ function Experience() {
       </div>
       <div className="experience-content">
         <h4>Document Management System</h4>
-        <p>I test document search and dashboard workflows, including search scope, case types, filters, sorting, and pagination. I document reproducible bugs and verify fixes.</p>
+        <p>I test how the dashboard and document search behave when users change the search scope, case type, filters, sort order, or page. For each issue I find, I document the search inputs, steps, and expected results so the team can reproduce it. I rerun the same workflow to verify the fix.</p>
         <h4>e-Visitor Pass</h4>
-        <p>My first end-to-end software project. I helped ship the online one-day application with the Phase 3 eCourts team, so visitors could submit details before arriving at court. After launch, I fixed critical production issues, including email delivery failures.</p>
+        <p>On my first end-to-end software project, I helped the Phase 3 eCourts team ship the online one-day pass application. Visitors can submit their details before arriving at court, and the form shows the case or appointment fields relevant to their visit. After launch, I fixed critical production bugs, including an email delivery failure that prevented visitors from receiving pass emails.</p>
         <Outbound href="https://mhc.tn.gov.in/judis/clists/clists-madras/causelists/pdf/cause_03122026.pdf#page=7">Official launch notice</Outbound>
       </div>
     </article>

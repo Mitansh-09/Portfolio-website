@@ -164,7 +164,7 @@ img { display: block; max-width: 100%; height: auto; }
   min-height: 229px;
   background: radial-gradient(ellipse at 53% 90%, #633125 0%, transparent 62%), #34231e;
 }
-.visual-recovery::before, .visual-queue::before {
+.visual-recovery::before {
   content: ""; position: absolute; inset: 0;
   background-image: linear-gradient(#f5a18419 1px, transparent 1px), linear-gradient(90deg, #f5a18419 1px, transparent 1px);
   background-size: 22px 22px;
@@ -179,18 +179,11 @@ img { display: block; max-width: 100%; height: auto; }
 .signal { width: 8px; height: 8px; border-radius: 50%; }
 .confirmed { background: #9cc394; }.pending { background: #ecd995; }.failed { background: #f18973; }
 .visual-queue {
-  min-height: 229px; grid-auto-flow: column; justify-content: center;
-  gap: 8px; background: radial-gradient(ellipse at 52% 68%, #345b53, transparent 74%), #26332d;
+  min-height: 229px; padding: 12px; background: #26332d;
 }
-.visual-queue::before { background-image: linear-gradient(#b3dfba1a 1px, transparent 1px), linear-gradient(90deg,#b3dfba1a 1px,transparent 1px); }
-.queue-ticket {
-  display: grid; position: relative; justify-items: start; width: clamp(112px, 13vw, 183px); min-height: 114px;
-  padding: 14px 16px 12px; background: #e1e9cc; color: #253d30; border-radius: 0 0 26px 0;
-  transform: rotate(-5deg); box-shadow: 0 10px 20px #19251b78;
+.visual-queue img {
+  display: block; width: 100%; height: auto; max-height: 260px; object-fit: contain;
 }
-.next-ticket { background: #30443c; color: #e0e8d4; border: 1px solid #8ba896; transform: rotate(5deg) translateY(9px); }
-.queue-ticket small { font: .67rem var(--mono); }
-.queue-ticket strong { font-size: 3.2rem; line-height: 1; letter-spacing: -.1em; }
 .mini-visual { min-height: 130px; isolation: isolate; }
 .mini-visual::before {
   content: ""; position: absolute; width: 75%; aspect-ratio: 1.7;
@@ -274,6 +267,9 @@ dialog::backdrop { background: #160e0caa; backdrop-filter: blur(4px); }
 .dialog-images { display: grid; gap: .65rem; grid-template-columns: 1fr 1fr; }
 .dialog-images figure { margin: 0; }
 .dialog-images figcaption { margin-top: .3rem; font: .65rem/1.4 var(--mono); color: var(--muted); }
+.dialog-video { margin: 1.2rem 0; }
+.dialog-video video { display: block; width: min(100%, 340px); height: auto; background: var(--ink); }
+.dialog-video figcaption { margin-top: .55rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .dialog-links { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.35rem; }
 .dialog-links > a:not(.button) { font-weight: 700; font-size: .87rem; text-underline-offset: .25em; }
 
@@ -311,9 +307,6 @@ dialog::backdrop { background: #160e0caa; backdrop-filter: blur(4px); }
   .card-body p { font-size: .88rem; }
   .visual-recovery, .visual-queue { min-height: 148px; }
   .mini-visual { min-height: 100px; }
-  .queue-ticket { width: 65px; min-height: 82px; padding: 8px; }
-  .queue-ticket small { font-size: .54rem; }
-  .queue-ticket strong { font-size: 2.5rem; }
   .recovery-diagram { width: 88%; font-size: .54rem; }
   .recovery-diagram div { padding: 7px 6px; grid-template-columns: 7px 1fr auto; gap: 4px; }
   .signal { width: 5px; height: 5px; }
