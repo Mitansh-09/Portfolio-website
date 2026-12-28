@@ -172,7 +172,8 @@ function Experience() {
       </div>
       <div className="experience-content">
         <h4>Document Management System</h4>
-        <p>I test how the dashboard and document search behave when users change the search scope, case type, filters, sort order, or page. For each issue I find, I document the search inputs, steps, and expected results so the team can reproduce it. I rerun the same workflow to verify the fix.</p>
+        <p>I test the dashboard and document search across search scopes, case types, filters, sorting, and pagination. I document the steps and expected results so the engineering team can reproduce each finding.</p>
+        <p><strong>QA example · Search pagination.</strong> After advancing to page two, I confirmed that the results changed while the URL still pointed to page one. I documented how to reproduce the mismatch and recommended keeping the URL in sync so a refreshed or shared link returns to the same results page.</p>
         <h4>e-Visitor Pass</h4>
         <p>On my first end-to-end software project, I helped the Phase 3 eCourts team ship the online one-day pass application. Visitors can submit their details before arriving at court, and the form shows the case or appointment fields relevant to their visit. After launch, I fixed critical production bugs, including an email delivery failure that prevented visitors from receiving pass emails.</p>
         <Outbound href="https://mhc.tn.gov.in/judis/clists/clists-madras/causelists/pdf/cause_03122026.pdf#page=7">Official launch notice</Outbound>
