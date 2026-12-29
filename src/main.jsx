@@ -193,6 +193,27 @@ function Experience() {
   </section>;
 }
 
+function ThemeToggle() {
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
+
+  function toggleTheme() {
+    const nextLight = !light;
+    const theme = nextLight ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = nextLight ? '#f7f5ef' : '#0a0a0a';
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // The current page still switches when browser storage is disabled.
+    }
+    setLight(nextLight);
+  }
+
+  return <button className="theme-toggle" type="button" aria-label="Light mode" aria-pressed={light} onClick={toggleTheme}>
+    <span aria-hidden="true">{light ? '☀' : '☾'}</span>
+  </button>;
+}
+
 function Navigation() {
   const [active, setActive] = useState('');
   const [compact, setCompact] = useState(false);
@@ -223,7 +244,10 @@ function Navigation() {
           </a>;
         })}
       </div>
-      <Outbound href={github} className="nav-outbound">GitHub</Outbound>
+      <div className="nav-actions">
+        <Outbound href={github} className="nav-outbound">GitHub</Outbound>
+        <ThemeToggle />
+      </div>
     </nav>
     <motion.div className="nav-rule" animate={{ opacity: compact ? 1 : 0 }} />
     <div className="scroll-progress" aria-hidden="true" />
