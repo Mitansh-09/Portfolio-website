@@ -26,6 +26,6 @@ jobs:
       - run: npm run build:pages
       - name: Check the committed publication matches the build
         run: |
-          published=(index.html .nojekyll assets favicon.png hero-sculpture.webp portfolio-preview.jpg queuewise-customer.webp queuewise-staff.webp undoweb-recovery.jpg undoweb-recovery.mp4)
+          published=(index.html .nojekyll assets drivelegal-preview.jpg favicon.png hero-sculpture.webp portfolio-preview.jpg queuewise-customer.webp queuewise-staff.webp undoweb-recovery.jpg undoweb-recovery.mp4)
           git diff --exit-code -- "${published[@]}"
           test -z "$(git ls-files --others --exclude-standard -- "${published[@]}")"

@@ -92,7 +92,8 @@ function Preview({ project }) {
     <motion.div className="visual" initial={false} animate={{ scale: 1.035 }} whileHover={{ scale: 1 }}>
       {project.id === 'queue' ? <img src={asset('queuewise-customer.webp')} alt="QueueWise customer waiting with token 1" /> :
         project.id === 'undo' ? <img src={asset('undoweb-recovery.jpg')} alt="UndoWeb checking a shuttle reservation" /> :
-        <div className="glyph" aria-hidden="true">{{sanskrit:'अ',resume:'IQ',pixel:'PX',notes:'[1]',drive:'§',medvault:'+'}[project.id]}</div>}
+        project.id === 'drive' ? <img src={asset('drivelegal-preview.jpg')} alt="DriveLegal Law Explorer with country and category filters" /> :
+        <div className="glyph" aria-hidden="true">{{sanskrit:'अ',resume:'IQ',pixel:'PX',notes:'[1]',medvault:'+'}[project.id]}</div>}
     </motion.div>
     <p>{project.summary}</p>
     <div className="label">{project.stack.join(' / ')}</div>
