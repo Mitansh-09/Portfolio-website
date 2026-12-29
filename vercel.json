@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "www\\.mitansh\\.dev"
+          "value": "www.mitansh.dev"
         }
       ],
       "destination": "https://mitansh.dev/:path*",
@@ -17,7 +17,7 @@
       "has": [
         {
           "type": "host",
-          "value": "mitanshdev\\.me"
+          "value": "mitanshdev.me"
         }
       ],
       "destination": "https://mitansh.dev/:path*",
