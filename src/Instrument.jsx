@@ -1,0 +1,71 @@
+import { useState } from 'react';
+import { motion, useSpring, useReducedMotion } from 'framer-motion';
+
+const spring = { stiffness: 300, damping: 30 };
+
+export function Magnet({ children, ...props }) {
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const reduced = useReducedMotion();
+  function pull(event) {
+    if (reduced || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    x.set((event.clientX - rect.left - rect.width / 2) * .16);
+    y.set((event.clientY - rect.top - rect.height / 2) * .22);
+  }
+  return <motion.a {...props} style={{ x, y }} onPointerMove={pull}
+    onPointerLeave={() => { x.set(0); y.set(0); }}>{children}</motion.a>;
+}
+
+export function Reveal({ children }) {
+  return <span className="mask"><motion.span initial={{ y: '105%' }} whileInView={{ y: 0 }}
+    viewport={{ once: true }} transition={{ duration: .82, ease: [.16, 1, .3, 1] }}>{children}</motion.span></span>;
+}
+
+// Project a closed tube as cross sections perpendicular to its centreline.
+function coil(mode) {
+  function point(t) {
+    const radius = 130 + 41 * Math.cos((mode + 2) * t);
+    return [radius * Math.cos(t), radius * Math.sin(t) * .71 + 67 * Math.sin((mode + 2) * t), 80 * Math.cos(t + .7)];
+  }
+  return Array.from({ length: 126 }, (_, index) => {
+    const t = index * Math.PI / 63;
+    const [x, y, z] = point(t);
+    const [nextX, nextY, nextZ] = point(t + .01);
+    const angle = Math.atan2(nextY - y, nextX - x) * 180 / Math.PI;
+    const depth = Math.abs(nextZ - z) / Math.hypot(nextX - x, nextY - y, nextZ - z);
+    return <ellipse key={index} transform={`translate(${x} ${y}) rotate(${angle})`}
+      rx={Math.max(1, 69 * depth)} ry="69" opacity={.68 + z / 260} />;
+  });
+}
+
+const forms = ['Orbit', 'Fold', 'Wave'].map((name, index) => ({ name, rings: coil(index) }));
+
+export default function Instrument() {
+  const [mode, setMode] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  const rotateX = useSpring(0, spring);
+  const rotateY = useSpring(0, spring);
+  function tilt(event) {
+    if (reduced || paused || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    rotateY.set(((event.clientX - rect.left) / rect.width - .5) * 54);
+    rotateX.set((.5 - (event.clientY - rect.top) / rect.height) * 50);
+  }
+  return <div className="instrument" onPointerMove={tilt} onPointerLeave={() => { rotateX.set(0); rotateY.set(0); }}>
+    <motion.div className="model" style={{ rotateX, rotateY }}>
+      <motion.svg key={mode} viewBox="-260 -260 520 520" fill="none" stroke="currentColor" strokeWidth="1.25"
+        aria-hidden="true" initial={{ scale: .74, rotate: -35 }} animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: 'spring', stiffness: 105, damping: 18 }}>
+        <g style={{ animationPlayState: paused ? 'paused' : 'running' }}>{forms[mode].rings}</g>
+      </motion.svg>
+    </motion.div>
+    <div className="controls flex items-center justify-between">
+      <button onClick={() => setMode((mode + 1) % forms.length)} aria-label="Switch wireframe shape">
+        <span aria-live="polite">{forms[mode].name}</span> ↻
+      </button>
+      {!reduced && <button onClick={() => setPaused(!paused)}>{paused ? 'Play ▷' : 'Pause Ⅱ'}</button>}
+    </div>
+  </div>;
+}

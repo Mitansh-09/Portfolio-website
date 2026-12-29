@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/dm-sans';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import { motion, MotionConfig, LayoutGroup } from 'framer-motion';
+import '@fontsource-variable/geist';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import Instrument, { Magnet, Reveal } from './Instrument';
 import { archive, projects } from './projects';
 import './style.css';
 
@@ -26,55 +27,9 @@ function clearPointer(event) {
 }
 
 function Outbound({ href, children, className = '' }) {
-  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+  return <Magnet className={className} href={href} target="_blank" rel="noopener noreferrer">
     {children} <span aria-hidden="true">↗</span>
-  </a>;
-}
-
-function ProjectVisual({ project }) {
-  switch (project.graphic) {
-    case 'recovery':
-      return <div className="card-visual visual-recovery" aria-hidden="true">
-        <div className="recovery-diagram">
-          <div><span className="signal confirmed" />Hotel <b>Confirmed</b></div>
-          <div><span className="signal pending" />Shuttle <b>Status check</b></div>
-          <div><span className="signal failed" />Event <b>Unavailable</b></div>
-        </div>
-      </div>;
-    case 'queue':
-      return <div className="card-visual visual-queue">
-        <img src={asset('queuewise-customer.webp')} alt="QueueWise customer screen showing token 1 in the live queue" width="1150" height="650" loading="lazy" decoding="async" />
-      </div>;
-    default:
-      return <div className={`card-visual mini-visual visual-${project.graphic}`} aria-hidden="true">
-        <span>{{
-          sanskrit: 'अ',
-          resume: 'CV',
-          pixel: 'PX',
-          notes: '[1]',
-          drive: '§',
-          medvault: '+',
-        }[project.graphic]}</span>
-      </div>;
-  }
-}
-
-function ProjectCard({ project, onDetails, order }) {
-  return <article className={`project-card project-${project.id}`} style={{ '--card-order': order }}
-    onPointerMove={trackPointer} onPointerLeave={clearPointer}>
-    <ProjectVisual project={project} />
-    <div className="card-body">
-      <div className="card-title"><h3>{project.name}</h3><span className="project-type">{project.type}</span></div>
-      <p>{project.summary}</p>
-      <ul className="tech-list" aria-label="Technologies">
-        {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
-      </ul>
-      <div className="card-links">
-        <button type="button" onClick={() => onDetails(project)} aria-label={`View details for ${project.name}`}>Project details <span aria-hidden="true">→</span></button>
-        <Outbound href={project.live}>{project.liveLabel || 'Live demo'}</Outbound>
-      </div>
-    </div>
-  </article>;
+  </Magnet>;
 }
 
 function ProjectDialog({ project, onClose }) {
@@ -98,7 +53,7 @@ function ProjectDialog({ project, onClose }) {
         <span className="kicker">{project.type}</span>
         <button ref={closeButton} type="button" onClick={() => dialog.current.close()} aria-label="Close project details">×</button>
       </div>
-      <h2 id="project-dialog-title">{project.name}</h2>
+      <motion.h2 layoutId={project.id} id="project-dialog-title">{project.name}</motion.h2>
       <p className="dialog-lead">{project.summary}</p>
       {project.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       {project.id === 'undo' && <figure className="dialog-video">
@@ -121,41 +76,67 @@ function ProjectDialog({ project, onClose }) {
   </dialog>;
 }
 
+function Clock() {
+  const [time, setTime] = useState(new Date());
+  useEffect(() => {
+    const handle = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(handle);
+  }, []);
+  return <time>{time.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' })} IST</time>;
+}
+
 function Hero() {
-  return <section className="hero shell" aria-labelledby="hero-title">
-    <div className="hero-copy">
-      <p className="kicker role"><span /> Software developer · Chennai, India</p>
-      <h1 id="hero-title"><span>Mitansh</span> <em>Dev.</em></h1>
-      <p className="hero-intro">I work on public-facing software at <strong>Madras High Court</strong> and build web systems and applied AI projects.</p>
-      <div className="hero-actions">
-        <a className="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-        <a className="byline-link" href="#experience">Experience <span aria-hidden="true">↓</span></a>
-      </div>
+  return <section className="hero shell">
+    <div className="intro">
+      <div className="label flex items-center gap-3"><i />Chennai, IN · <Clock /></div>
+      <h1><Reveal>Mitansh</Reveal> <Reveal>Dev<span className="accent">.</span></Reveal></h1>
+      <p>Software Developer at <strong>Madras High Court.</strong> I build web systems and applied AI tools.</p>
+      <Magnet className="button primary" href="#work">Explore work ↘</Magnet>
     </div>
-    <div className="hero-stage" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
-      <div className="hero-art">
-        <img src={asset('hero-sculpture.webp')} alt="" width="1060" height="1325" fetchPriority="high" />
-        <div className="hero-orbits" aria-hidden="true"><i /><i /></div>
-      </div>
-    </div>
+    <Instrument />
   </section>;
+}
+
+function Preview({ project }) {
+  return <motion.div className="preview" key={project.id} initial={{ opacity: 0, y: 15 }}
+    animate={{ opacity: 1, y: 0 }} transition={{ duration: .42, ease: [.16, 1, .3, 1] }}
+    onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+    <div className="visual">
+      {project.id === 'queue' ? <img src={asset('queuewise-customer.webp')} alt="QueueWise customer waiting with token 1" /> :
+        project.id === 'undo' ? <img src={asset('undoweb-recovery.jpg')} alt="UndoWeb checking a shuttle reservation" /> :
+        <div className="glyph" aria-hidden="true">{{sanskrit:'अ',resume:'IQ',pixel:'PX',notes:'[1]',drive:'§',medvault:'+'}[project.id]}</div>}
+    </div>
+    <p>{project.summary}</p>
+    <div className="label">{project.stack.join(' / ')}</div>
+    <Outbound href={project.live}>{project.liveLabel || 'Live demo'}</Outbound>
+  </motion.div>;
 }
 
 function Work({ onDetails }) {
   const [filter, setFilter] = useState(filters[0]);
-  const visible = filter === filters[0] ? projects : projects.filter((project) => project.type === filter);
-  return <section id="work" className="work-band" aria-labelledby="work-title">
-    <div className="shell work-inner">
-      <div className="section-head">
-        <h2 id="work-title">Selected <em>work.</em></h2>
-        <div className="filters" aria-label="Filter projects">
-          {filters.map((item) => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
-        </div>
-      </div>
-      <p className="sr-only" role="status">{visible.length} projects shown</p>
-      <div className={`projects-grid ${filter === filters[0] ? 'all-projects' : ''}`}>
-        {visible.map((project, order) => <ProjectCard key={`${filter}-${project.id}`} project={project} order={order} onDetails={onDetails} />)}
-      </div>
+  const [selected, select] = useState(projects[0]);
+  const visible = filter === filters[0] ? projects : projects.filter(project => project.type === filter);
+  return <section id="work" className="shell block-section">
+    <div className="section-head">
+      <h2><Reveal>Selected work</Reveal></h2>
+      <div className="filters">{filters.map(item =>
+        <button key={item} aria-pressed={filter === item} onClick={() => {
+          setFilter(item);
+          select(projects.find(project => item === filters[0] || project.type === item));
+        }}>{item}</button>)}</div>
+    </div>
+    <div className="index">
+      <div>{visible.map(project =>
+        <motion.button layout="position" key={project.id} className="row"
+          data-active={project === selected} onMouseEnter={() => select(project)} onFocus={() => select(project)}
+          onClick={() => { select(project); onDetails(project); }} aria-label={'View details for ' + project.name}>
+          <span className="label">0{projects.indexOf(project) + 1}</span>
+          <motion.span layoutId={project.id}>{project.name}</motion.span>
+          <span className="label category">{project.type}</span><span>↗</span>
+        </motion.button>)}</div>
+      <Preview project={selected} />
+    </div>
+    <div>
       <details className="archive">
         <summary>More live projects <span aria-hidden="true">+</span></summary>
         <ul>{archive.map(([name, href]) => <li key={name}><Outbound href={href}>{name}</Outbound></li>)}</ul>
@@ -165,9 +146,20 @@ function Work({ onDetails }) {
 }
 
 function Experience() {
+  const matrix = {
+    Frontend: 'React / Next.js / Redux / Tailwind CSS / JavaScript / TypeScript',
+    Backend: 'Node.js / FastAPI / PostgreSQL / Supabase / Cloudflare Workers',
+    'Applied AI': 'Python / PyTorch / LangGraph / Embeddings / Retrieval',
+  };
+  const [area, setArea] = useState('Frontend');
   return <section id="experience" className="shell experience" aria-labelledby="experience-title">
     <div className="section-head">
-      <h2 id="experience-title">Work <em>experience.</em></h2>
+      <h2 id="experience-title"><Reveal>Craft &amp; experience</Reveal></h2>
+    </div>
+    <div className="stack" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+      <div className="filters">{Object.keys(matrix).map(key =>
+        <button key={key} aria-pressed={key === area} onClick={() => setArea(key)}>{key}</button>)}</div>
+      <motion.p key={area} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} aria-live="polite">{matrix[area]}</motion.p>
     </div>
     <article className="experience-row" data-reveal>
       <div className="experience-meta">
@@ -232,7 +224,8 @@ function App() {
 
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
-    <header className="header" id="top">
+    <div id="top" aria-hidden="true" />
+    <header className="header">
       <nav className="shell nav" aria-label="Main navigation">
         <a href="#top" className="wordmark">mitansh<span>.</span>dev</a>
         <div className="nav-links">
@@ -249,8 +242,8 @@ function App() {
     </main>
     <footer id="contact" className="contact-band">
       <div className="shell contact">
-        <h2>Let’s <em>talk.</em></h2>
-        <a href={`mailto:${email}`} className="email">{email} <span aria-hidden="true">↗</span></a>
+        <h2><Reveal>Let’s talk<span className="accent">.</span></Reveal></h2>
+        <Magnet href={`mailto:${email}`} className="email">{email} <span aria-hidden="true">↗</span></Magnet>
         <div className="footer-links"><Outbound href={github}>GitHub</Outbound><Outbound href={linkedin}>LinkedIn</Outbound><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
         <p className="footer-name">Mitansh Dev · Chennai, India</p>
       </div>
@@ -259,4 +252,4 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 300, damping: 30 }}><LayoutGroup><App /></LayoutGroup></MotionConfig>);
