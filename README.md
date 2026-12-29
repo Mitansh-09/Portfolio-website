@@ -2,7 +2,7 @@
 
 A React and Vite portfolio covering my software work at Madras High Court, project case studies, and hackathon achievements.
 
-[Visit the live portfolio](https://mitansh-dev.vercel.app/)
+[Visit the live portfolio](https://mitansh.dev/)
 
 ## Local development
 
