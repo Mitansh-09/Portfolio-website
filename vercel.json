@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.mitansh\\.dev"
+        }
+      ],
+      "destination": "https://mitansh.dev/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mitanshdev\\.me"
+        }
+      ],
+      "destination": "https://mitansh.dev/:path*",
+      "permanent": true
+    }
+  ]
+}
