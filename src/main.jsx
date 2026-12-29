@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, MotionConfig, LayoutGroup } from 'framer-motion';
+import * as motion from 'framer-motion/m';
+import { MotionConfig, LayoutGroup, LazyMotion, useReducedMotion } from 'framer-motion';
 import '@fontsource-variable/geist';
-import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource-variable/space-grotesk';
 import Instrument, { Magnet, Reveal } from './Instrument';
 import { archive, projects } from './projects';
 import './style.css';
@@ -12,19 +13,6 @@ const github = 'https://github.com/Mitansh-09';
 const linkedin = 'https://www.linkedin.com/in/mitansh-dev-b07382372/';
 const email = 'mitanshdev09@gmail.com';
 const filters = ['All work', 'Systems', 'Web apps', 'Applied AI'];
-
-function trackPointer(event) {
-  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const surface = event.currentTarget;
-  const bounds = surface.getBoundingClientRect();
-  surface.style.setProperty('--pointer-x', Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
-  surface.style.setProperty('--pointer-y', Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)));
-}
-
-function clearPointer(event) {
-  event.currentTarget.style.removeProperty('--pointer-x');
-  event.currentTarget.style.removeProperty('--pointer-y');
-}
 
 function Outbound({ href, children, className = '' }) {
   return <Magnet className={className} href={href} target="_blank" rel="noopener noreferrer">
@@ -48,7 +36,7 @@ function ProjectDialog({ project, onClose }) {
 
   return <dialog ref={dialog} aria-labelledby="project-dialog-title" onClose={onClose}
     onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
-    {project && <div className="dialog-content">
+    {project && <motion.div className="dialog-content" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
       <div className="dialog-top">
         <span className="kicker">{project.type}</span>
         <button ref={closeButton} type="button" onClick={() => dialog.current.close()} aria-label="Close project details">×</button>
@@ -72,7 +60,7 @@ function ProjectDialog({ project, onClose }) {
         <Outbound href={project.repo}>Source on GitHub</Outbound>
         {project.proof && <Outbound href={project.proof[1]}>{project.proof[0]}</Outbound>}
       </div>
-    </div>}
+    </motion.div>}
   </dialog>;
 }
 
@@ -100,12 +88,12 @@ function Hero() {
 function Preview({ project }) {
   return <motion.div className="preview" key={project.id} initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }} transition={{ duration: .42, ease: [.16, 1, .3, 1] }}
-    onPointerMove={trackPointer} onPointerLeave={clearPointer}>
-    <div className="visual">
+   >
+    <motion.div className="visual" initial={false} animate={{ scale: 1.035 }} whileHover={{ scale: 1 }}>
       {project.id === 'queue' ? <img src={asset('queuewise-customer.webp')} alt="QueueWise customer waiting with token 1" /> :
         project.id === 'undo' ? <img src={asset('undoweb-recovery.jpg')} alt="UndoWeb checking a shuttle reservation" /> :
         <div className="glyph" aria-hidden="true">{{sanskrit:'अ',resume:'IQ',pixel:'PX',notes:'[1]',drive:'§',medvault:'+'}[project.id]}</div>}
-    </div>
+    </motion.div>
     <p>{project.summary}</p>
     <div className="label">{project.stack.join(' / ')}</div>
     <Outbound href={project.live}>{project.liveLabel || 'Live demo'}</Outbound>
@@ -127,7 +115,7 @@ function Work({ onDetails }) {
     </div>
     <div className="index">
       <div>{visible.map(project =>
-        <motion.button layout="position" key={project.id} className="row"
+        <motion.button layout="position" key={project.id} className="row" whileHover={{ x: 5 }}
           data-active={project === selected} onMouseEnter={() => select(project)} onFocus={() => select(project)}
           onClick={() => { select(project); onDetails(project); }} aria-label={'View details for ' + project.name}>
           <span className="label">0{projects.indexOf(project) + 1}</span>
@@ -156,12 +144,12 @@ function Experience() {
     <div className="section-head">
       <h2 id="experience-title"><Reveal>Craft &amp; experience</Reveal></h2>
     </div>
-    <div className="stack" onPointerMove={trackPointer} onPointerLeave={clearPointer}>
+    <div className="stack">
       <div className="filters">{Object.keys(matrix).map(key =>
         <button key={key} aria-pressed={key === area} onClick={() => setArea(key)}>{key}</button>)}</div>
       <motion.p key={area} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} aria-live="polite">{matrix[area]}</motion.p>
     </div>
-    <article className="experience-row" data-reveal>
+    <motion.article className="experience-row" initial={{ y: 16 }} whileInView={{ y: 0 }} viewport={{ once: true }}>
       <div className="experience-meta">
         <p className="kicker">Dec 2026 – Present</p>
         <h3>Madras High Court</h3>
@@ -175,24 +163,24 @@ function Experience() {
         <p>On my first end-to-end software project, I helped the Phase 3 eCourts team ship the online one-day pass application. Visitors can submit their details before arriving at court, and the form shows the case or appointment fields relevant to their visit. After launch, I fixed critical production bugs, including an email delivery failure that prevented visitors from receiving pass emails.</p>
         <Outbound href="https://mhc.tn.gov.in/judis/clists/clists-madras/causelists/pdf/cause_03122026.pdf#page=7">Official launch notice</Outbound>
       </div>
-    </article>
-    <article className="experience-row" data-reveal>
+    </motion.article>
+    <motion.article className="experience-row" initial={{ y: 16 }} whileInView={{ y: 0 }} viewport={{ once: true }}>
       <div className="experience-meta">
         <p className="kicker">Apr – Oct 2026</p>
         <h3>Zorvyn FinTech</h3>
         <p>Frontend Developer Intern</p>
       </div>
       <div className="experience-content"><p>I built production interfaces with Next.js and Redux and reviewed code with the engineering team.</p></div>
-    </article>
+    </motion.article>
     <div className="background-grid">
-      <section aria-labelledby="recognition-title" data-reveal>
+      <section aria-labelledby="recognition-title">
         <h3 id="recognition-title">Recognition</h3>
         <ul>
           <li><strong>Meta PyTorch OpenEnv Hackathon</strong><span>Finalist with SanskritEnv</span></li>
           <li><strong>AI for Bharat Hackathon</strong><span>Selected for the 2026 prototype development phase</span></li>
         </ul>
       </section>
-      <section aria-labelledby="education-title" data-reveal>
+      <section aria-labelledby="education-title">
         <h3 id="education-title">Education</h3>
         <ul>
           <li><strong>IIT Madras</strong><span>BS in Data Science and Applications · Expected 2029</span></li>
@@ -203,38 +191,66 @@ function Experience() {
   </section>;
 }
 
+function Navigation() {
+  const [active, setActive] = useState('');
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const sections = ['work', 'experience', 'contact'].map(id => document.getElementById(id));
+    function update() {
+      setCompact(window.scrollY > 48);
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(bottom ? 'contact' : sections.filter(el => el.getBoundingClientRect().top <= 135).at(-1)?.id || '');
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return <motion.header className="header" initial={false} animate={{ y: compact ? -8 : 0 }}>
+    <nav className="shell nav" aria-label="Main navigation">
+      <a href="#top" className="wordmark">mitansh<span>.</span>dev</a>
+      <div className="nav-links">
+        {['Work', 'Experience', 'Contact'].map(label => {
+          const id = label.toLowerCase();
+          return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>
+            {label}
+            {active === id && <motion.i layoutId="active-section" />}
+          </a>;
+        })}
+      </div>
+      <Outbound href={github} className="nav-outbound">GitHub</Outbound>
+    </nav>
+    <motion.div className="nav-rule" animate={{ opacity: compact ? 1 : 0 }} />
+    <div className="scroll-progress" aria-hidden="true" />
+  </motion.header>;
+}
+
 function App() {
   const [project, setProject] = useState(null);
+  const reduced = useReducedMotion();
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll('[data-reveal]');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        target.dataset.reveal = 'shown';
-        observer.unobserve(target);
-      });
-    }, { threshold: 0.12 });
-    items.forEach((item) => {
-      item.dataset.reveal = 'pending';
-      observer.observe(item);
+    if (reduced) return;
+    let dispose;
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      import('./scroll').then(({ setupScroll }) => {
+        if (!cancelled) dispose = setupScroll();
+      }).catch(error => console.warn('Using native scrolling', error));
     });
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      dispose?.();
+    };
+  }, [reduced]);
 
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
     <div id="top" aria-hidden="true" />
-    <header className="header">
-      <nav className="shell nav" aria-label="Main navigation">
-        <a href="#top" className="wordmark">mitansh<span>.</span>dev</a>
-        <div className="nav-links">
-          <a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-        </div>
-        <Outbound href={github} className="nav-outbound">GitHub</Outbound>
-      </nav>
-      <div className="scroll-progress" aria-hidden="true" />
-    </header>
+    <Navigation />
     <main id="main">
       <Hero />
       <Work onDetails={setProject} />
@@ -252,4 +268,6 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 300, damping: 30 }}><LayoutGroup><App /></LayoutGroup></MotionConfig>);
+const features = () => import('./scrollFeatures').then(module => module.default);
+
+createRoot(document.getElementById('root')).render(<LazyMotion features={features}><MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 300, damping: 30 }}><LayoutGroup><App /></LayoutGroup></MotionConfig></LazyMotion>);

@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { motion, useSpring, useReducedMotion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import * as motion from 'framer-motion/m';
+import { useSpring, useReducedMotion } from 'framer-motion';
 
 const spring = { stiffness: 300, damping: 30 };
 
@@ -18,6 +19,8 @@ export function Magnet({ children, ...props }) {
 }
 
 export function Reveal({ children }) {
+  const reduced = useReducedMotion();
+  if (reduced) return <span className="mask">{children}</span>;
   return <span className="mask"><motion.span initial={{ y: '105%' }} whileInView={{ y: 0 }}
     viewport={{ once: true }} transition={{ duration: .82, ease: [.16, 1, .3, 1] }}>{children}</motion.span></span>;
 }
@@ -47,18 +50,24 @@ export default function Instrument() {
   const reduced = useReducedMotion();
   const rotateX = useSpring(0, spring);
   const rotateY = useSpring(0, spring);
+  useEffect(() => {
+    if (reduced || paused) {
+      rotateX.jump(0);
+      rotateY.jump(0);
+    }
+  }, [reduced, paused, rotateX, rotateY]);
   function tilt(event) {
     if (reduced || paused || event.pointerType !== 'mouse') return;
     const rect = event.currentTarget.getBoundingClientRect();
     rotateY.set(((event.clientX - rect.left) / rect.width - .5) * 54);
     rotateX.set((.5 - (event.clientY - rect.top) / rect.height) * 50);
   }
-  return <div className="instrument" onPointerMove={tilt} onPointerLeave={() => { rotateX.set(0); rotateY.set(0); }}>
+  return <div className="instrument" data-paused={paused} onPointerMove={tilt} onPointerLeave={() => { rotateX.set(0); rotateY.set(0); }}>
     <motion.div className="model" style={{ rotateX, rotateY }}>
-      <motion.svg key={mode} viewBox="-260 -260 520 520" fill="none" stroke="currentColor" strokeWidth="1.25"
-        aria-hidden="true" initial={{ scale: .74, rotate: -35 }} animate={{ scale: 1, rotate: 0 }}
+      <motion.svg viewBox="-260 -260 520 520" fill="none" stroke="currentColor" strokeWidth="1.25"
+        aria-hidden="true" initial={false} animate={{ scale: 1, rotate: 0 }}
         transition={{ type: 'spring', stiffness: 105, damping: 18 }}>
-        <g style={{ animationPlayState: paused ? 'paused' : 'running' }}>{forms[mode].rings}</g>
+        <g><motion.g key={mode} initial={{ opacity: .5 }} animate={{ opacity: 1 }}>{forms[mode].rings}</motion.g></g>
       </motion.svg>
     </motion.div>
     <div className="controls flex items-center justify-between">
