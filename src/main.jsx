@@ -90,10 +90,8 @@ function Preview({ project }) {
     animate={{ opacity: 1, y: 0 }} transition={{ duration: .42, ease: [.16, 1, .3, 1] }}
    >
     <motion.div className="visual" initial={false} animate={{ scale: 1.035 }} whileHover={{ scale: 1 }}>
-      {project.id === 'queue' ? <img src={asset('queuewise-customer.webp')} alt="QueueWise customer waiting with token 1" /> :
-        project.id === 'undo' ? <img src={asset('undoweb-recovery.jpg')} alt="UndoWeb checking a shuttle reservation" /> :
-        project.id === 'drive' ? <img src={asset('drivelegal-preview.jpg')} alt="DriveLegal Law Explorer with country and category filters" /> :
-        <div className="glyph" aria-hidden="true">{{sanskrit:'अ',resume:'IQ',pixel:'PX',notes:'[1]',medvault:'+'}[project.id]}</div>}
+      <img src={asset(project.id === 'drive' ? 'drivelegal-preview.jpg' : `project-previews/${project.id}.jpg`)}
+        alt={`${project.name} interface`} />
     </motion.div>
     <p>{project.summary}</p>
     <div className="label">{project.stack.join(' / ')}</div>
@@ -128,7 +126,10 @@ function Work({ onDetails }) {
     <div>
       <details className="archive">
         <summary>More live projects <span aria-hidden="true">+</span></summary>
-        <ul>{archive.map(([name, href]) => <li key={name}><Outbound href={href}>{name}</Outbound></li>)}</ul>
+        <ul>{archive.map(([name, href]) => <li key={name}><Outbound href={href}>
+          <img src={asset(`project-previews/${name.toLowerCase().replaceAll(' ', '-')}.jpg`)} alt="" loading="lazy" decoding="async" />
+          <span className="archive-title">{name}</span>
+        </Outbound></li>)}</ul>
       </details>
     </div>
   </section>;
