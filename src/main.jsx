@@ -285,7 +285,7 @@ function App() {
     <footer id="contact" className="contact-band">
       <div className="shell contact">
         <h2><Reveal>Let’s talk<span className="accent">.</span></Reveal></h2>
-        <Magnet href={`mailto:${email}`} className="email">{email} <span aria-hidden="true">↗</span></Magnet>
+        <Outbound href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`} className="email">{email}</Outbound>
         <div className="footer-links"><Outbound href={github}>GitHub</Outbound><Outbound href={linkedin}>LinkedIn</Outbound><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
         <p className="footer-name">Mitansh Dev · Chennai, India</p>
       </div>
