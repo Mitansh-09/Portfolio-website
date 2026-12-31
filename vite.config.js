@@ -10,6 +10,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
+        undoweb: resolve(import.meta.dirname, 'src/projects/undoweb/index.html'),
+        queuewise: resolve(import.meta.dirname, 'src/projects/queuewise/index.html'),
+        sanskritenv: resolve(import.meta.dirname, 'src/projects/sanskritenv/index.html'),
         home: resolve(import.meta.dirname, 'src/index.html'),
         certifications: resolve(import.meta.dirname, 'src/certifications/index.html'),
       },

@@ -2,7 +2,7 @@ const github = 'https://github.com/Mitansh-09';
 
 export const projects = [
   {
-    id: 'undo', name: 'UndoWeb', type: 'Systems', graphic: 'recovery',
+    id: 'undo', slug: 'undoweb', name: 'UndoWeb', type: 'Systems', graphic: 'recovery',
     summary: 'Recover a trip when one booking fails and another times out.',
     stack: ['JavaScript', 'Node.js', 'Cloudflare Workers'],
     live: 'https://undoweb.mitansh-09.workers.dev/', repo: github + '/UndoWeb',
@@ -13,7 +13,7 @@ export const projects = [
     ]
   },
   {
-    id: 'queue', name: 'QueueWise', type: 'Web apps', graphic: 'queue',
+    id: 'queue', slug: 'queuewise', name: 'QueueWise', type: 'Web apps', graphic: 'queue',
     summary: 'One live queue for appointments and walk-ins.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase'],
     live: 'https://queuewise-xi.vercel.app/', repo: github + '/queuewise',
@@ -24,7 +24,7 @@ export const projects = [
     ]
   },
   {
-    id: 'sanskrit', name: 'SanskritEnv', type: 'Applied AI', graphic: 'sanskrit',
+    id: 'sanskrit', slug: 'sanskritenv', name: 'SanskritEnv', type: 'Applied AI', graphic: 'sanskrit',
     summary: 'A reinforcement learning environment for Sanskrit manuscript interpretation.',
     stack: ['Python', 'PyTorch', 'OpenEnv'],
     live: 'https://huggingface.co/spaces/Adityahars/Sanskrit-env', repo: github + '/Sanskrit-Env',

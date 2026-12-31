@@ -7,6 +7,8 @@ import '@fontsource-variable/space-grotesk';
 import Instrument, { Magnet, Reveal } from './Instrument';
 import { archive, projects } from './projects';
 import './style.css';
+import Architecture from './Architecture';
+import './cases.css';
 import Credentials from './Credentials';
 
 const asset = (name) => import.meta.env.BASE_URL + name;
@@ -14,7 +16,17 @@ const home = import.meta.env.BASE_URL;
 const certifications = home + 'certifications/';
 const onCertifications = document.body.dataset.page === 'certifications';
 
-if (!onCertifications && window.location.hash === '#credentials') {
+const caseProject = projects.find(item => item.id === document.body.dataset.page);
+const subpage = onCertifications || Boolean(caseProject);
+
+function Resume({ compact = false }) {
+  return <Magnet className={compact ? 'resume' : 'resume button'} href={asset('Mitansh-Dev-Resume.pdf')}
+    download="Mitansh-Dev-Resume.pdf" aria-label="Download résumé (PDF)">
+    {compact ? 'Résumé' : 'Download résumé'} ↓
+  </Magnet>;
+}
+
+if (!subpage && window.location.hash === '#credentials') {
   window.location.replace(certifications);
 }
 
@@ -53,6 +65,36 @@ function ProjectDialog({ project, onClose }) {
       <motion.h2 layoutId={project.id} id="project-dialog-title">{project.name}</motion.h2>
       <p className="dialog-lead">{project.summary}</p>
       {project.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <ProjectLinks project={project} />
+    </motion.div>}
+  </dialog>;
+}
+
+function ProjectLinks({ project }) {
+  return (
+      <div className="dialog-links">
+        <Outbound href={project.live} className="button primary">{project.liveLabel || 'Open live demo'}</Outbound>
+        <Outbound href={project.repo}>Source on GitHub</Outbound>
+        {project.proof && <Outbound href={project.proof[1]}>{project.proof[0]}</Outbound>}
+      </div>
+  );
+}
+
+function CaseStudy({ project }) {
+  return <article className="case shell">
+    <a className="kicker" href={home + '#work'}>← Selected work</a>
+    <h1><Reveal>{project.name}<span className="accent">.</span></Reveal></h1>
+    <p className="lead">{project.summary}</p>
+    <div className="label">{project.stack.join(' / ')}</div>
+    <ProjectLinks project={project} />
+    <Architecture id={project.id} />
+    <div className="case-copy">
+      <div>
+        <h2>What I built</h2>
+        {project.detail.map(text => <p key={text}>{text}</p>)}
+      </div>
+      <img src={asset('project-previews/' + project.id + '.jpg')} alt={project.name + ' interface'} />
+    </div>
       {project.id === 'undo' && <figure className="dialog-video">
         <video controls playsInline preload="none" poster={asset('undoweb-recovery.jpg')} width="566" height="820" aria-label="UndoWeb recovery walkthrough" aria-describedby="undo-video-description">
           <source src={asset('undoweb-recovery.mp4')} type="video/mp4" />
@@ -64,13 +106,7 @@ function ProjectDialog({ project, onClose }) {
         <figure><img src={asset('queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /><figcaption>Customer view · token 1 waiting</figcaption></figure>
         <figure><img src={asset('queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /><figcaption>Staff view · token 1 checked in</figcaption></figure>
       </div>}
-      <div className="dialog-links">
-        <Outbound href={project.live} className="button primary">{project.liveLabel || 'Open live demo'}</Outbound>
-        <Outbound href={project.repo}>Source on GitHub</Outbound>
-        {project.proof && <Outbound href={project.proof[1]}>{project.proof[0]}</Outbound>}
-      </div>
-    </motion.div>}
-  </dialog>;
+  </article>;
 }
 
 function Clock() {
@@ -88,7 +124,10 @@ function Hero() {
       <div className="label flex items-center gap-3"><i />Chennai, IN · <Clock /></div>
       <h1><Reveal>Mitansh</Reveal> <Reveal>Dev<span className="accent">.</span></Reveal></h1>
       <p>Software Developer at <strong>Madras High Court.</strong> I build web systems and applied AI tools.</p>
-      <Magnet className="button primary" href="#work">Explore work ↘</Magnet>
+      <div className="hero-actions">
+        <Magnet className="button primary" href="#work">Explore work ↘</Magnet>
+        <Resume />
+      </div>
     </div>
     <Instrument />
   </section>;
@@ -122,14 +161,19 @@ function Work({ onDetails }) {
         }}>{item}</button>)}</div>
     </div>
     <div className="index">
-      <div>{visible.map(project =>
-        <motion.button layout="position" key={project.id} className="row" whileHover={{ x: 5 }}
+      <div>{visible.map(project => {
+        const Row = project.slug ? motion.a : motion.button;
+        const action = project.slug
+          ? { href: home + 'projects/' + project.slug + '/' }
+          : { onClick: () => { select(project); onDetails(project); } };
+        return <Row {...action} layout="position" key={project.id} className="row" whileHover={{ x: 5 }}
           data-active={project === selected} onMouseEnter={() => select(project)} onFocus={() => select(project)}
-          onClick={() => { select(project); onDetails(project); }} aria-label={'View details for ' + project.name}>
+          aria-label={'View details for ' + project.name}>
           <span className="label">0{projects.indexOf(project) + 1}</span>
           <motion.span layoutId={project.id}>{project.name}</motion.span>
           <span className="label category">{project.type}</span><span>↗</span>
-        </motion.button>)}</div>
+        </Row>;
+      })}</div>
       <Preview project={selected} />
     </div>
     <div>
@@ -225,7 +269,7 @@ function Navigation() {
   const [active, setActive] = useState('');
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    if (onCertifications) return;
+    if (subpage) return;
     const sections = ['work', 'experience', 'contact'].map(id => document.getElementById(id));
     function update() {
       setCompact(window.scrollY > 48);
@@ -242,13 +286,13 @@ function Navigation() {
   }, []);
   return <motion.header className="header" initial={false} animate={{ y: compact ? -8 : 0 }}>
     <nav className="shell nav" aria-label="Main navigation">
-      <a href={onCertifications ? home : "#top"} className="wordmark">mitansh<span>.</span>dev</a>
+      <a href={subpage ? home : "#top"} className="wordmark">mitansh<span>.</span>dev</a>
       <div className="nav-links">
         {['Work', 'Experience', 'Certifications', 'Contact'].map(label => {
           const id = label.toLowerCase();
           const isPage = id === 'certifications';
-          const current = isPage ? onCertifications : active === id;
-          const section = onCertifications && id !== 'contact' ? home + '#' + id : '#' + id;
+          const current = isPage ? onCertifications : caseProject ? id === "work" : active === id;
+          const section = subpage && id !== 'contact' ? home + '#' + id : '#' + id;
           return <a key={id} href={isPage ? certifications : section}
             aria-current={current ? (isPage ? 'page' : 'location') : undefined}>
             {label}
@@ -258,6 +302,7 @@ function Navigation() {
       </div>
       <div className="nav-actions">
         <Outbound href={github} className="nav-outbound">GitHub</Outbound>
+        <Resume compact />
         <ThemeToggle />
       </div>
     </nav>
@@ -270,7 +315,7 @@ function App() {
   const [project, setProject] = useState(null);
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (reduced || onCertifications) return;
+    if (reduced || subpage) return;
     let dispose;
     let cancelled = false;
     const frame = requestAnimationFrame(() => {
@@ -290,7 +335,7 @@ function App() {
     <div id="top" aria-hidden="true" />
     <Navigation />
     <main id="main">
-      {onCertifications ? <Credentials /> : <>
+      {caseProject ? <CaseStudy project={caseProject} /> : onCertifications ? <Credentials /> : <>
         <Hero />
         <Work onDetails={setProject} />
         <Experience />
