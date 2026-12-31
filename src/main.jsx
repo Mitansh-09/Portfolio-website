@@ -32,7 +32,7 @@ if (!subpage && window.location.hash === '#credentials') {
 
 const github = 'https://github.com/Mitansh-09';
 const linkedin = 'https://www.linkedin.com/in/mitansh-dev-b07382372/';
-const email = 'mitanshdev09@gmail.com';
+const email = 'mitanshdev08@gmail.com';
 const filters = ['All work', 'Systems', 'Web apps', 'Applied AI'];
 
 function Outbound({ href, children, className = '' }) {
