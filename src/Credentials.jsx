@@ -48,8 +48,9 @@ export default function Credentials() {
   const reduced = useReducedMotion();
   const source = import.meta.env.BASE_URL + 'credentials/' + selected.id + '.jpg';
 
-  return <section id="credentials" aria-labelledby="credentials-title">
-    <h3 id="credentials-title"><Reveal>Recognition &amp; certificates</Reveal></h3>
+  return <section className="shell certificates-page" aria-labelledby="credentials-title">
+    <a className="kicker" href={import.meta.env.BASE_URL}>← Portfolio</a>
+    <h1 id="credentials-title"><Reveal>Certifications<span className="accent">.</span></Reveal></h1>
     <div className="credential-grid" style={{ gridTemplateRows: "repeat(" + credentials.length + ", auto)" }}>
       {credentials.map((item, index) => {
         const active = item.id === selected.id;

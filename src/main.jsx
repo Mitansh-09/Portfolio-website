@@ -10,6 +10,14 @@ import './style.css';
 import Credentials from './Credentials';
 
 const asset = (name) => import.meta.env.BASE_URL + name;
+const home = import.meta.env.BASE_URL;
+const certifications = home + 'certifications/';
+const onCertifications = document.body.dataset.page === 'certifications';
+
+if (!onCertifications && window.location.hash === '#credentials') {
+  window.location.replace(certifications);
+}
+
 const github = 'https://github.com/Mitansh-09';
 const linkedin = 'https://www.linkedin.com/in/mitansh-dev-b07382372/';
 const email = 'mitanshdev09@gmail.com';
@@ -175,7 +183,13 @@ function Experience() {
       </div>
       <div className="experience-content"><p>I built production interfaces with Next.js and Redux and reviewed code with the engineering team.</p></div>
     </motion.article>
-    <Credentials />
+    <div className="recognition-summary" id="credentials">
+      <h3>Recognition</h3>
+      <div>
+        <p>Meta PyTorch OpenEnv finalist with SanskritEnv · Qualified prototype at AI for Bharat</p>
+        <a href={certifications}>View all certifications →</a>
+      </div>
+    </div>
     <section className="background-grid" aria-labelledby="education-title">
         <h3 id="education-title">Education</h3>
         <ul>
@@ -211,6 +225,7 @@ function Navigation() {
   const [active, setActive] = useState('');
   const [compact, setCompact] = useState(false);
   useEffect(() => {
+    if (onCertifications) return;
     const sections = ['work', 'experience', 'contact'].map(id => document.getElementById(id));
     function update() {
       setCompact(window.scrollY > 48);
@@ -227,13 +242,17 @@ function Navigation() {
   }, []);
   return <motion.header className="header" initial={false} animate={{ y: compact ? -8 : 0 }}>
     <nav className="shell nav" aria-label="Main navigation">
-      <a href="#top" className="wordmark">mitansh<span>.</span>dev</a>
+      <a href={onCertifications ? home : "#top"} className="wordmark">mitansh<span>.</span>dev</a>
       <div className="nav-links">
-        {['Work', 'Experience', 'Contact'].map(label => {
+        {['Work', 'Experience', 'Certifications', 'Contact'].map(label => {
           const id = label.toLowerCase();
-          return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>
+          const isPage = id === 'certifications';
+          const current = isPage ? onCertifications : active === id;
+          const section = onCertifications && id !== 'contact' ? home + '#' + id : '#' + id;
+          return <a key={id} href={isPage ? certifications : section}
+            aria-current={current ? (isPage ? 'page' : 'location') : undefined}>
             {label}
-            {active === id && <motion.i layoutId="active-section" />}
+            {current && <motion.i layoutId="active-section" />}
           </a>;
         })}
       </div>
@@ -251,7 +270,7 @@ function App() {
   const [project, setProject] = useState(null);
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || onCertifications) return;
     let dispose;
     let cancelled = false;
     const frame = requestAnimationFrame(() => {
@@ -271,9 +290,11 @@ function App() {
     <div id="top" aria-hidden="true" />
     <Navigation />
     <main id="main">
-      <Hero />
-      <Work onDetails={setProject} />
-      <Experience />
+      {onCertifications ? <Credentials /> : <>
+        <Hero />
+        <Work onDetails={setProject} />
+        <Experience />
+      </>}
     </main>
     <footer id="contact" className="contact-band">
       <div className="shell contact">
