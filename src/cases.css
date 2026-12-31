@@ -14,7 +14,7 @@
 .flow button:hover { border-color: var(--accent-text); }
 .flow strong { font-size: clamp(17px,1.65vw,26px); letter-spacing: -.04em; }
 .flow button[aria-pressed=true] { background: var(--accent); color: #080808; }
-.flow button[aria-pressed=true] span { color: inherit; }
+.flow button[aria-pressed=true] :is(span, strong) { color: inherit; }
 .explanation { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; background: var(--panel); }
 .explanation h3 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.04em; }
 .explanation button { color: var(--accent-text); white-space: nowrap; padding-block: 12px; }
