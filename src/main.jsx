@@ -7,6 +7,7 @@ import '@fontsource-variable/space-grotesk';
 import Instrument, { Magnet, Reveal } from './Instrument';
 import { archive, projects } from './projects';
 import './style.css';
+import Credentials from './Credentials';
 
 const asset = (name) => import.meta.env.BASE_URL + name;
 const github = 'https://github.com/Mitansh-09';
@@ -174,22 +175,14 @@ function Experience() {
       </div>
       <div className="experience-content"><p>I built production interfaces with Next.js and Redux and reviewed code with the engineering team.</p></div>
     </motion.article>
-    <div className="background-grid">
-      <section aria-labelledby="recognition-title">
-        <h3 id="recognition-title">Recognition</h3>
-        <ul>
-          <li><strong>Meta PyTorch OpenEnv Hackathon</strong><span>Finalist with SanskritEnv</span></li>
-          <li><strong>AI for Bharat Hackathon</strong><span>Selected for the 2026 prototype development phase</span></li>
-        </ul>
-      </section>
-      <section aria-labelledby="education-title">
+    <Credentials />
+    <section className="background-grid" aria-labelledby="education-title">
         <h3 id="education-title">Education</h3>
         <ul>
           <li><strong>IIT Madras</strong><span>BS in Data Science and Applications · Expected 2029</span></li>
           <li><strong>Scaler School of Technology</strong><span>BS in Computer Science and AI · Expected 2029</span></li>
         </ul>
-      </section>
-    </div>
+    </section>
   </section>;
 }
 
