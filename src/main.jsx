@@ -93,18 +93,18 @@ function CaseStudy({ project }) {
         <h2>What I built</h2>
         {project.detail.map(text => <p key={text}>{text}</p>)}
       </div>
-      <img src={asset('project-previews/' + project.id + '.jpg')} alt={project.name + ' interface'} />
+      <ProjectImage project={project} />
     </div>
       {project.id === 'undo' && <figure className="dialog-video">
-        <video controls playsInline preload="none" poster={asset('undoweb-recovery.jpg')} width="566" height="820" aria-label="UndoWeb recovery walkthrough" aria-describedby="undo-video-description">
+        <video controls playsInline preload="none" poster={asset('previews/undoweb-recovery.webp')} width="566" height="820" aria-label="UndoWeb recovery walkthrough" aria-describedby="undo-video-description">
           <source src={asset('undoweb-recovery.mp4')} type="video/mp4" />
           <a href={asset('undoweb-recovery.mp4')}>Open the recovery video</a>
         </video>
         <figcaption id="undo-video-description">The shuttle times out. UndoWeb checks the original request and confirms the booking. The cancellation review shows a simulated $276 refund. The trip receipt shows which bookings went through.</figcaption>
       </figure>}
       {project.id === 'queue' && <div className="dialog-images">
-        <figure><img src={asset('queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /><figcaption>Customer view · token 1 waiting</figcaption></figure>
-        <figure><img src={asset('queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /><figcaption>Staff view · token 1 checked in</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src={asset('previews/queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /><figcaption>Customer view · token 1 waiting</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src={asset('previews/queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /><figcaption>Staff view · token 1 checked in</figcaption></figure>
       </div>}
   </article>;
 }
@@ -123,7 +123,7 @@ function Hero() {
     <div className="intro">
       <div className="label flex items-center gap-3"><i />Chennai, IN · <Clock /></div>
       <h1><Reveal>Mitansh</Reveal> <Reveal>Dev<span className="accent">.</span></Reveal></h1>
-      <p>Software Developer at <strong>Madras High Court.</strong> I build web systems and applied AI tools.</p>
+      <p>Software Developer at <strong>Madras High Court.</strong> I build public-facing judicial software, resilient web systems and applied AI tools.</p>
       <div className="hero-actions">
         <Magnet className="button primary" href="#work">Explore work ↘</Magnet>
         <Resume />
@@ -133,13 +133,19 @@ function Hero() {
   </section>;
 }
 
+function ProjectImage({ project }) {
+  const src = project.id === 'drive' ? 'drivelegal-preview.jpg' : 'project-previews/' + project.id + '.jpg';
+  const preview = project.slug ? asset('previews/' + project.id + '.webp') : asset(src);
+  return <img src={preview} alt={project.name + ' interface'} loading="lazy" decoding="async"
+    width={project.id === 'drive' ? 830 : 1280} height={project.id === 'drive' ? 730 : 720} />;
+}
+
 function Preview({ project }) {
   return <motion.div className="preview" key={project.id} initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }} transition={{ duration: .42, ease: [.16, 1, .3, 1] }}
    >
     <motion.div className="visual" initial={false} animate={{ scale: 1.035 }} whileHover={{ scale: 1 }}>
-      <img src={asset(project.id === 'drive' ? 'drivelegal-preview.jpg' : `project-previews/${project.id}.jpg`)}
-        alt={`${project.name} interface`} />
+      <ProjectImage project={project} />
     </motion.div>
     <p>{project.summary}</p>
     <div className="label">{project.stack.join(' / ')}</div>
@@ -167,11 +173,10 @@ function Work({ onDetails }) {
           ? { href: home + 'projects/' + project.slug + '/' }
           : { onClick: () => { select(project); onDetails(project); } };
         return <Row {...action} layout="position" key={project.id} className="row" whileHover={{ x: 5 }}
-          data-active={project === selected} onMouseEnter={() => select(project)} onFocus={() => select(project)}
-          aria-label={'View details for ' + project.name}>
-          <span className="label">0{projects.indexOf(project) + 1}</span>
+          data-active={project === selected} onMouseEnter={() => select(project)} onFocus={() => select(project)}>
+          <span aria-hidden="true" className="label">0{projects.indexOf(project) + 1}</span>
           <motion.span layoutId={project.id}>{project.name}</motion.span>
-          <span className="label category">{project.type}</span><span>↗</span>
+          <span className="label category">{project.type}</span><span aria-hidden="true">↗</span>
         </Row>;
       })}</div>
       <Preview project={selected} />

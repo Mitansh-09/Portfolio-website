@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import * as motion from 'framer-motion/m';
 import { useSpring, useReducedMotion } from 'framer-motion';
 
@@ -42,10 +42,11 @@ function coil(mode) {
   });
 }
 
-const forms = ['Orbit', 'Fold', 'Wave'].map((name, index) => ({ name, rings: coil(index) }));
+const forms = ['Orbit', 'Fold', 'Wave'];
 
 export default function Instrument() {
   const [mode, setMode] = useState(1);
+  const rings = useMemo(() => coil(mode), [mode]);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const rotateX = useSpring(0, spring);
@@ -67,12 +68,13 @@ export default function Instrument() {
       <motion.svg viewBox="-260 -260 520 520" fill="none" stroke="currentColor" strokeWidth="1.25"
         aria-hidden="true" initial={false} animate={{ scale: 1, rotate: 0 }}
         transition={{ type: 'spring', stiffness: 105, damping: 18 }}>
-        <g><motion.g key={mode} initial={{ opacity: .5 }} animate={{ opacity: 1 }}>{forms[mode].rings}</motion.g></g>
+        <g><motion.g key={mode} initial={{ opacity: .5 }} animate={{ opacity: 1 }}>{rings}</motion.g></g>
       </motion.svg>
     </motion.div>
     <div className="controls flex items-center justify-between">
-      <button onClick={() => setMode((mode + 1) % forms.length)} aria-label="Switch wireframe shape">
-        <span aria-live="polite">{forms[mode].name}</span> ↻
+      <button onClick={() => setMode((mode + 1) % forms.length)}>
+        <span aria-live="polite">{forms[mode]}</span> <span aria-hidden="true">↻</span>
+        <span className="sr-only"> — Switch wireframe shape</span>
       </button>
       {!reduced && <button onClick={() => setPaused(!paused)}>{paused ? 'Play ▷' : 'Pause Ⅱ'}</button>}
     </div>

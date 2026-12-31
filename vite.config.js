@@ -2,8 +2,22 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
+// The shared stylesheet is small enough to ship in the first HTML response.
+function inlineStyles() {
+  return {
+    name: 'inline-portfolio-styles',
+    apply: 'build',
+    transformIndexHtml(html, { bundle }) {
+      return html.replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (tag, href) => {
+        const file = Object.values(bundle).find(item => href.endsWith('/' + item.fileName));
+        return file?.type === 'asset' ? '<style>' + file.source + '</style>' : tag;
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), inlineStyles()],
   root: 'src',
   publicDir: '../public',
   base: '/Portfolio-website/',

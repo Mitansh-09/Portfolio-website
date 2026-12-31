@@ -48,6 +48,7 @@ export default function Credentials() {
   const reduced = useReducedMotion();
   const source = import.meta.env.BASE_URL + 'credentials/' + selected.id + '.jpg';
 
+  const preview = selected.id === 'openenv' ? import.meta.env.BASE_URL + 'previews/openenv.webp' : source;
   return <section className="shell certificates-page" aria-labelledby="credentials-title">
     <a className="kicker" href={import.meta.env.BASE_URL}>← Portfolio</a>
     <h1 id="credentials-title"><Reveal>Certifications<span className="accent">.</span></Reveal></h1>
@@ -69,7 +70,7 @@ export default function Credentials() {
           initial={reduced ? false : { opacity: 0, y: 10, rotate: -0.7 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}>
           <a className="credential-image" href={source} target="_blank" rel="noopener noreferrer">
-            <img src={source} loading="lazy" decoding="async"
+            <img src={preview} fetchPriority="high" decoding="async"
               alt={selected.title + ' certificate for Mitansh Dev'} />
             <span>View full size ↗</span>
           </a>
