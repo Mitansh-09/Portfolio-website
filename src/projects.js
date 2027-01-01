@@ -2,6 +2,7 @@ const github = 'https://github.com/Mitansh-09';
 
 export const projects = [
   {
+    evidence: ['In the transport test, the first request timed out. Retrying with the same ID left one confirmed reservation on file.', 'https://github.com/Mitansh-09/UndoWeb/blob/main/tests/booking-retry.test.mjs'],
     id: 'undo', slug: 'undoweb', name: 'UndoWeb', type: 'Systems', graphic: 'recovery',
     summary: 'Recover a trip when one booking fails and another times out.',
     stack: ['JavaScript', 'Node.js', 'Cloudflare Workers'],
@@ -13,6 +14,7 @@ export const projects = [
     ]
   },
   {
+    evidence: ['In the concurrency test, an online booking and an overlapping walk-in received distinct tokens, 1 and 2, in the same queue.', 'https://github.com/Mitansh-09/queuewise/blob/c9cf97f4d3b1e020cc00bf0011f7c4b84d4624dc/tests/token-allocation.test.mjs'],
     id: 'queue', slug: 'queuewise', name: 'QueueWise', type: 'Web apps', graphic: 'queue',
     summary: 'One live queue for appointments and walk-ins.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase'],
@@ -24,12 +26,13 @@ export const projects = [
     ]
   },
   {
+    evidence: ['The dataset covers six Sanskrit interpretation tasks with 150 hand-annotated episodes each, 900 in total.', 'https://github.com/Mitansh-09/Sanskrit-Env#dataset-statistics'],
     id: 'sanskrit', slug: 'sanskritenv', name: 'SanskritEnv', type: 'Applied AI', graphic: 'sanskrit',
     summary: 'A reinforcement learning environment for Sanskrit manuscript interpretation.',
     stack: ['Python', 'PyTorch', 'OpenEnv'],
     live: 'https://huggingface.co/spaces/Adityahars/Sanskrit-env', repo: github + '/Sanskrit-Env',
     detail: [
-      'I implemented scoring rules for six interpretation tasks across 900 hand-annotated episodes.',
+      'I implemented scoring rules for Sanskrit interpretation tasks, from selecting a word’s meaning to restoring a manuscript.',
       'Our project reached the finals of the Meta PyTorch OpenEnv Hackathon.'
     ]
   },

@@ -42,17 +42,20 @@
   .instrument:hover .guide {opacity:.18}
   ::view-transition-group(root) {animation-duration:.72s;animation-timing-function:var(--curve)}
   a:active,button:active {opacity:.68}
-  .offer:hover>span:nth-child(2) {transform:translateX(8px)}
-  .offer>span {transition:transform .36s var(--curve)}
+  .offer summary span:last-child {transition:transform .36s var(--curve)}
 }
 .services {display:grid;grid-template-columns:1fr 46%;gap:64px;align-items:start;border-bottom:var(--line)}
 .services h2 {margin:16px 0 24px}
-.hint,.offer small {color:var(--quiet);line-height:1.6}
+.hint,.offer p {color:var(--quiet);line-height:1.6}
 .hint {font-size:15px;margin-bottom:24px}
-.offer {text-align:left;border-top:var(--line);display:grid;width:100%;grid-template-columns:24px 1fr 24px;align-items:center;gap:16px;padding:24px 0;font:550 clamp(20px,2vw,32px)/1.1 var(--display);letter-spacing:-.045em}
-.offer:last-child {border-bottom:var(--line)}
-.offer[aria-pressed=true] span,.offer:hover span {color:var(--accent-text)}
-.offer small {grid-column:2;font:400 16px/1.6 var(--body);letter-spacing:normal}
+.offer {border-top:var(--line)}
+.offer:last-of-type {border-bottom:var(--line)}
+.offer summary {display:grid;grid-template-columns:24px 1fr 24px;gap:16px;padding:24px 0;font:550 clamp(20px,2vw,32px)/1.1 var(--display);letter-spacing:-.045em;list-style:none}
+.offer summary::-webkit-details-marker {display:none}
+.offer summary .label {transform:none}
+.offer[open] summary,.offer summary:hover,.services .hint a {color:var(--accent-text)}
+.offer p,.offer .example {margin-left:40px}
+.offer .example {margin-bottom:24px}
 #brief {background:var(--panel);border:var(--line);padding:40px}
 #brief h3 {margin:16px 0 32px;font-size:clamp(26px,3vw,40px);letter-spacing:-.055em}
 #brief label {display:block;margin:24px 0;font-size:15px}
@@ -97,7 +100,8 @@ summary {padding:24px 0}
   .hero-actions {gap:8px;margin-top:24px}
   .instrument {height:clamp(480px,128vw,616px)}
   .deck-label,.deck-bar,#brief,.preview,.stack {padding:16px}
-  .offer {gap:8px}
+  .offer summary {gap:8px}
+  .offer p,.offer .example {margin-left:32px}
   .nav {padding-inline:8px}
   .nav-actions {gap:8px}
   .nav-actions .resume {padding:8px}
@@ -118,3 +122,36 @@ summary {padding:24px 0}
   .hero-actions .button {font-size:12px}
 }
 ::view-transition {pointer-events:none}
+.intro h1 {font-size:clamp(72px,10.4vw,160px)}
+.intro p + p {margin-top:8px;font-size:clamp(16px,1.32vw,20px);max-width:30em;line-height:1.55}
+.evidence {display:grid;grid-template-columns:112px 1fr auto;align-items:baseline;gap:24px;padding:24px;margin:32px 0;background:var(--panel);border-left:2px solid var(--accent-text)}
+.evidence a,.example {text-decoration:underline;text-underline-offset:4px}
+.evidence .label {color:var(--accent-text)}
+.instrument .stage {width:100%;min-width:0}
+.stage img {padding:16px}
+#brief select {display:block;margin-top:8px;padding:16px 8px;width:100%;font:400 16px var(--body);border:1px solid var(--quiet);background:var(--page);color:var(--ink)}
+#brief .optional {border-block:var(--line);margin-bottom:24px}
+#brief summary {font-size:15px;gap:8px;padding:16px 0}
+#brief summary span {font-size:20px}
+#brief .optional label {margin:0 0 16px}
+#brief .choices {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choices label {min-width:0}
+#brief [role=status]:not(:empty) {padding:16px;border-left:2px solid var(--accent-text);background:var(--page)}
+.process {padding:24px 0;color:var(--quiet);max-width:48ch;line-height:1.6}
+.process strong {display:block;margin-bottom:8px}
+.example {margin-top:16px;line-height:1.5}
+@media(max-width:900px) {
+  .evidence {grid-template-columns:1fr;gap:8px;padding:16px}
+  .instrument {grid-template-rows:auto minmax(0,1fr) auto auto}
+  .instrument .stage {min-height:0}
+}
+@media(max-width:720px) {
+  .intro h1 {font-size:clamp(64px,19vw,112px)}
+  .instrument {height:clamp(416px,113vw,584px)}
+  .intro p + p {font-size:16px}
+}
+@media(max-width:540px) {
+  #brief .choices {grid-template-columns:1fr;gap:0}
+  #brief select[name=service] {font-size:16px;padding-inline:4px}
+  .deck-label {font-size:10px;letter-spacing:0}
+}

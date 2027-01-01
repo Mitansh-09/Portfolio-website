@@ -1,3 +1,4 @@
+import { paletteTransition } from './motionMode';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,26 +10,11 @@ export function setupScroll() {
     autoRaf: true,
     anchors: true,
     lerp: .14,
-    prevent: node => node.closest?.('dialog') || document.body.classList.contains('dialog-open'),
+    prevent: node => node.closest?.('dialog') || document.body.matches('.dialog-open, .gallery-open'),
   });
   lenis.on('scroll', ScrollTrigger.update);
   const context = gsap.context(() => {
-    const root = document.documentElement;
-    let automatic = true;
-    try { automatic = !localStorage.getItem('portfolio-theme'); } catch {}
-    let requested = root.dataset.palette === "light";
-    function dawn(light) {
-      if (!automatic || root.dataset.manual) return;
-      const apply = () => {
-        if(root.dataset.manual) return;
-        root.dataset.palette = light ? 'light' : 'dark';
-        document.querySelector('meta[name="theme-color"]').content = light ? '#f7f5ef' : '#0a0a0a';
-      };
-      if (requested === light) return;
-      requested = light;
-      if (document.startViewTransition) document.startViewTransition(apply).ready.catch(() => {});
-      else apply();
-    }
+    const dawn = paletteTransition();
     ScrollTrigger.create({
       trigger:'#services', start:'top 64%',
       onEnter:()=>dawn(true), onLeaveBack:()=>dawn(false),
@@ -46,7 +32,7 @@ export function setupScroll() {
   const observer = new ResizeObserver(() => ScrollTrigger.refresh());
   observer.observe(document.querySelector('main'));
   const lock = new MutationObserver(() => {
-    if (document.body.classList.contains('dialog-open')) lenis.stop();
+    if (document.body.matches('.dialog-open, .gallery-open')) lenis.stop();
     else lenis.start();
   });
   lock.observe(document.body, { attributes: true, attributeFilter: ['class'] });

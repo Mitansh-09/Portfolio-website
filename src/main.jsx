@@ -4,11 +4,13 @@ import * as motion from 'framer-motion/m';
 import { MotionConfig, LayoutGroup, LazyMotion, useReducedMotion } from 'framer-motion';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/space-grotesk';
+import { useDesktopMotion, paletteTransition } from './motionMode';
 import Instrument, { Magnet, Reveal } from './Instrument';
 import { archive, projects } from './projects';
 import './style.css';
 import Architecture from './Architecture';
 import './cases.css';
+import { Expand, GalleryProvider } from './Gallery';
 import Services from './Services';
 import './studio.css';
 import Credentials from './Credentials';
@@ -67,6 +69,7 @@ function ProjectDialog({ project, onClose }) {
       <motion.h2 layoutId={project.id} id="project-dialog-title">{project.name}</motion.h2>
       <p className="dialog-lead">{project.summary}</p>
       {project.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <Expand id={project.id} />
       <ProjectLinks project={project} />
     </motion.div>}
   </dialog>;
@@ -89,6 +92,11 @@ function CaseStudy({ project }) {
     <p className="lead">{project.summary}</p>
     <div className="label">{project.stack.join(' / ')}</div>
     <ProjectLinks project={project} />
+    <aside className="evidence">
+      <span className="label">{project.id === 'sanskrit' ? 'Dataset' : 'Test result'}</span>
+      <p>{project.evidence[0]}</p>
+      <Outbound href={project.evidence[1]}>{project.id === 'sanskrit' ? 'View dataset notes' : 'Read the test'}</Outbound>
+    </aside>
     <Architecture id={project.id} />
     <div className="case-copy">
       <div>
@@ -105,8 +113,8 @@ function CaseStudy({ project }) {
         <figcaption id="undo-video-description">The shuttle times out. UndoWeb checks the original request and confirms the booking. The cancellation review shows a simulated $276 refund. The trip receipt shows which bookings went through.</figcaption>
       </figure>}
       {project.id === 'queue' && <div className="dialog-images">
-        <figure><img loading="lazy" decoding="async" src={asset('previews/queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /><figcaption>Customer view · token 1 waiting</figcaption></figure>
-        <figure><img loading="lazy" decoding="async" src={asset('previews/queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /><figcaption>Staff view · token 1 checked in</figcaption></figure>
+        <figure><Expand id="queue" slide={1} className="photo"><img loading="lazy" decoding="async" src={asset('previews/queuewise-customer.webp')} alt="QueueWise customer view with token 1 waiting" width="1150" height="650" /></Expand><figcaption>Customer view · token 1 waiting</figcaption></figure>
+        <figure><Expand id="queue" slide={2} className="photo"><img loading="lazy" decoding="async" src={asset('previews/queuewise-staff.webp')} alt="QueueWise staff view showing the same token marked arrived" width="1150" height="590" /></Expand><figcaption>Staff view · token 1 checked in</figcaption></figure>
       </div>}
   </article>;
 }
@@ -125,7 +133,8 @@ function Hero() {
     <div className="intro">
       <div className="label flex items-center gap-3"><i />Chennai, IN · <Clock /></div>
       <h1><Reveal>Mitansh</Reveal> <Reveal>Dev<span className="accent">.</span></Reveal></h1>
-      <p>Software Developer at <strong>Madras High Court.</strong> I build public-facing judicial software, resilient web systems and applied AI tools.</p>
+      <p><strong>I build software for real-world problems.</strong></p>
+      <p>I’m a Software Developer at <strong>Madras High Court</strong>, building public-facing judicial systems. I also build full-stack apps and AI tools, and help businesses design, launch and maintain their websites.</p>
       <div className="hero-actions">
         <Magnet className="button primary" href="#services">Start a project ↘</Magnet>
         <Resume />
@@ -138,8 +147,8 @@ function Hero() {
 function ProjectImage({ project }) {
   const src = project.id === 'drive' ? 'drivelegal-preview.jpg' : 'project-previews/' + project.id + '.jpg';
   const preview = project.slug ? asset('previews/' + project.id + '.webp') : asset(src);
-  return <img src={preview} alt={project.name + ' interface'} loading="lazy" decoding="async"
-    width={project.id === 'drive' ? 830 : 1280} height={project.id === 'drive' ? 730 : 720} />;
+  return <Expand id={project.id} className="photo"><img src={preview} alt={project.name + ' interface'} loading="lazy" decoding="async"
+    width={project.id === 'drive' ? 830 : 1280} height={project.id === 'drive' ? 730 : 720} /></Expand>;
 }
 
 function Preview({ project }) {
@@ -186,9 +195,9 @@ function Work({ onDetails }) {
     <div>
       <details className="archive">
         <summary>More live projects <span aria-hidden="true">+</span></summary>
-        <ul>{archive.map(([name, href]) => <li key={name}><Outbound href={href}>
+        <ul>{archive.map(([name, href]) => <li key={name}><Expand id={name.toLowerCase().replaceAll(' ', '-')}>
           <img src={asset(`project-previews/${name.toLowerCase().replaceAll(' ', '-')}.jpg`)} alt="" loading="lazy" decoding="async" />
-          <span className="archive-title">{name}</span>
+          </Expand><Outbound href={href}><span className="archive-title">{name}</span>
         </Outbound></li>)}</ul>
       </details>
     </div>
@@ -327,6 +336,7 @@ function Navigation() {
 }
 
 function App() {
+  const desktop = useDesktopMotion();
   const [project, setProject] = useState(null);
   useEffect(() => {
     // Fragment navigation can run before React has mounted the target.
@@ -338,6 +348,18 @@ function App() {
   const reduced = useReducedMotion();
   useEffect(() => {
     if (reduced || subpage) return;
+    if (!desktop) {
+      const services = document.getElementById('services');
+      const dawn = paletteTransition();
+      const update = () => dawn(services.getBoundingClientRect().top <= innerHeight * .64);
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      return () => {
+        window.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
+      };
+    }
     let dispose;
     let cancelled = false;
     const frame = requestAnimationFrame(() => {
@@ -350,7 +372,7 @@ function App() {
       cancelAnimationFrame(frame);
       dispose?.();
     };
-  }, [reduced]);
+  }, [reduced, desktop]);
 
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
@@ -378,4 +400,4 @@ function App() {
 
 const features = () => import('./scrollFeatures').then(module => module.default);
 
-createRoot(document.getElementById('root')).render(<LazyMotion features={features}><MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 300, damping: 30 }}><LayoutGroup><App /></LayoutGroup></MotionConfig></LazyMotion>);
+createRoot(document.getElementById('root')).render(<LazyMotion features={features}><MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 300, damping: 30 }}><LayoutGroup><GalleryProvider><App /></GalleryProvider></LayoutGroup></MotionConfig></LazyMotion>);
