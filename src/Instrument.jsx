@@ -28,20 +28,24 @@ export function Reveal({ children }) {
 
 import { projects } from './projects';
 
+const featured = projects.slice(0, 3);
+const screenshot = project => import.meta.env.BASE_URL + 'project-previews/' + project.id + '.jpg';
+
 export default function Instrument() {
   const [index, select] = useState(0);
   const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
   const root = useRef(null);
   const scene = useRef(null);
-  const current = projects[index];
+  const current = featured[index];
 
   useEffect(() => {
     if (reduced) return;
     let cancelled = false;
-    import('./deck').then(({ mount }) => {
+    const images = Array.from(root.current.querySelectorAll('.deck-picker img'));
+    Promise.all([import('./deck'), ...images.map(image => image.decode())]).then(([{ mount }]) => {
       if (cancelled) return;
-      scene.current = mount(root.current, projects.slice(0, 3), () => setReady(false));
+      scene.current = mount(root.current, images, () => setReady(false));
       setReady(true);
     }).catch(() => setReady(false));
     return () => {
@@ -57,9 +61,15 @@ export default function Instrument() {
     <div className="deck-label label"><span>Case studies</span><span>0{index + 1} / 03</span></div>
     <a className="stage" href={import.meta.env.BASE_URL + 'projects/' + current.slug + '/'}
        aria-label={'Read the ' + current.name + ' case study'}>
-      <img hidden={ready} src={import.meta.env.BASE_URL + 'project-previews/' + current.id + '.jpg'} alt="" />
+      <img hidden={ready} src={screenshot(current)} alt={current.name + ' interface'} />
       <canvas hidden={!ready} aria-hidden="true" />
     </a>
+    <div className="deck-picker" role="group" aria-label="Choose a project preview">
+      {featured.map((project, i) => <button type="button" key={project.id}
+        aria-label={'Preview ' + project.name} aria-pressed={index === i} onClick={() => select(i)}>
+        <img src={screenshot(project)} alt="" width="1280" height="720" />
+      </button>)}
+    </div>
     <div className="deck-bar">
       <a aria-live="polite" href={import.meta.env.BASE_URL + 'projects/' + current.slug + '/'}>{current.name} ↗</a>
       {[-1, 1].map(step => <motion.button key={step} aria-label={step < 0 ? 'Previous project' : 'Next project'}

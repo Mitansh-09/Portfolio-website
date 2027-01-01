@@ -18,9 +18,15 @@
 .hero-actions {gap:16px}
 .hero-actions .button {padding:16px 24px}
 .intro .label {gap:var(--unit)}
-.instrument {display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:var(--panel);isolation:isolate}
+.instrument {display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden;background:var(--panel);isolation:isolate}
 .deck-label,.deck-bar {display:flex;align-items:center;padding:24px 32px;gap:8px;justify-content:space-between}
 .deck-label {border-bottom:var(--line);font-variant-numeric:tabular-nums}
+.deck-picker {display:flex;justify-content:center;gap:16px;padding:8px 16px 24px}
+.deck-picker button {width:min(26%,112px);padding:0;outline-offset:3px}
+.deck-picker img {width:100%;height:auto;opacity:.66;transition:opacity .2s var(--curve)}
+.deck-picker :is(button:hover,button:focus-visible,[aria-pressed=true]) img {opacity:1}
+.deck-picker [aria-pressed=true] {outline:2px solid var(--accent-text)}
+.deck-picker button:focus-visible {outline:2px dashed var(--ink)}
 .deck-bar {border-top:var(--line)}
 .deck-bar a {font:600 24px/1.2 var(--display);letter-spacing:-.05em;margin-right:auto}
 .deck-bar button {height:48px;width:48px;border:var(--line);font-size:24px}
@@ -89,7 +95,7 @@ summary {padding:24px 0}
   .shell {width:calc(100% - 32px)}
   .intro h1 {font-size:clamp(64px,19vw,112px);margin:24px 0}
   .hero-actions {gap:8px;margin-top:24px}
-  .instrument {height:clamp(392px,108vw,520px)}
+  .instrument {height:clamp(480px,128vw,616px)}
   .deck-label,.deck-bar,#brief,.preview,.stack {padding:16px}
   .offer {gap:8px}
   .nav {padding-inline:8px}

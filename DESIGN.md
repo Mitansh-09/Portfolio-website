@@ -2,7 +2,7 @@
 
 ## Audit and decisions
 
-The old hero used an abstract coil unrelated to the work. The new deck links to three working case studies. Each project gets a numbered cover with a different plot. The project index retains the screenshots. The previous contact section depended on a visitor already knowing what to request. Service selection now starts a brief with the scope and reply address.
+The old hero used an abstract coil unrelated to the work. The new deck links to three working case studies. Each card displays the real project interface at its original aspect ratio. Three thumbnail buttons allow direct selection. The project index retains the screenshots. The previous contact section depended on a visitor already knowing what to request. Service selection now starts a brief with the scope and reply address.
 
 The editorial layout uses Space Grotesk for display, Geist for body, 12px labels and an 8px spacing unit. Aim for roughly 60% base surface, 30% supporting surfaces and type, 10% orange emphasis. The palette inverts at Services unless the reader has saved a preference. Reduced motion keeps a static project image and manual controls.
 

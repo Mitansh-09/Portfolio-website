@@ -1,49 +1,20 @@
-import { WebGLRenderer, Scene, PerspectiveCamera, CanvasTexture, SRGBColorSpace,
+import { WebGLRenderer, Scene, PerspectiveCamera, Texture, SRGBColorSpace,
   Group, Mesh, MeshBasicMaterial, BoxGeometry } from 'three';
 
-// A different plotted cover for each case study. Keep texture generation off the scroll path.
-function cover(project, i) {
-  const sheet = document.createElement('canvas');
-  sheet.width = 1200;
-  sheet.height = 800;
-  const c = sheet.getContext('2d');
-  c.fillStyle = ['#ff580e','#f2efe5','#191919'][i];
-  c.fillRect(0,0,1200,800);
-  c.fillStyle = c.strokeStyle = i === 2 ? '#f5f2e8' : '#111';
-  c.lineWidth = 3;
-  c.strokeRect(32,32,1136,736);
-  c.font = 'bold 102px Arial';
-  c.fillText(project.name,64,156);
-  c.font = '32px monospace';
-  c.fillText('MD / 0' + (i+1),965,132);
-  c.fillRect(64,202,1072,3);
-  for (let j=0; j<60; j++) {
-    const t = j/59;
-    c.beginPath();
-    if (i===0) c.ellipse(333+535*t,465+64*Math.sin(2*Math.PI*t),230,104,.9+Math.PI*t,0,Math.PI*2);
-    if (i===1) c.roundRect(80+13*j,310+78*Math.sin(6*t),260,318,65);
-    if (i===2) c.ellipse(600,471,465-215*t,68+.5*j,t*Math.PI,0,Math.PI*2);
-    c.stroke();
-  }
-  for(let x=64;x<246;x+=9) c.fillRect(x,680,x%7+1,50);
-  c.textAlign = 'right';
-  c.fillText(project.type.toUpperCase(),1136,722);
-  const map = new CanvasTexture(sheet);
-  map.colorSpace = SRGBColorSpace;
-  map.anisotropy = 4;
-  return map;
-}
-
-export function mount(root, projects, lost) {
+export function mount(root, images, lost) {
   const canvas = root.querySelector('canvas');
   const renderer = new WebGLRenderer({canvas,alpha:true,antialias:true});
   const camera = new PerspectiveCamera(34,1,.1,50);
   const scene = new Scene(), group = new Group();
   scene.add(group);
-  const shape = new BoxGeometry(3,2,.036);
+  const shape = new BoxGeometry(3,3*9/16,.036);
   const edge = new MeshBasicMaterial({color:0x797671});
-  const stack = projects.map((p,i) => {
-    const face = new MeshBasicMaterial({map:cover(p,i)});
+  const stack = images.map(image => {
+    const map = new Texture(image);
+    map.colorSpace = SRGBColorSpace;
+    map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    map.needsUpdate = true;
+    const face = new MeshBasicMaterial({map});
     const mesh = new Mesh(shape,[edge,edge,edge,edge,face,face]);
     group.add(mesh);
     return mesh;
@@ -52,7 +23,7 @@ export function mount(root, projects, lost) {
   const gx=root.querySelector('.gx'), gy=root.querySelector('.gy');
   function render() {
     frame=0;
-    const dx=-.17-y*.32-group.rotation.x, dy=-.24+x*.42-group.rotation.y;
+    const dx=-.08-y*.28-group.rotation.x, dy=-.1+x*.36-group.rotation.y;
     group.rotation.x+=dx*.14;
     group.rotation.y+=dy*.14;
     renderer.render(scene,camera);
@@ -64,7 +35,7 @@ export function mount(root, projects, lost) {
     stack.forEach((card,i)=>{
       const level=(i+3-index)%3;
       card.position.set(.04-level*.02,level*.22-.16,-level*.14);
-      card.rotation.z=.085-level*.16;
+      card.rotation.z=.018-level*.09;
     });
     group.rotation.y=-.46;
     schedule();
@@ -85,7 +56,7 @@ export function mount(root, projects, lost) {
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     renderer.setSize(w,h,false);
     camera.aspect=w/h;
-    camera.position.z=Math.max(5.65,6.7/camera.aspect);
+    camera.position.z=Math.max(4.95,6.15/camera.aspect);
     camera.updateProjectionMatrix();
     schedule();
   });
