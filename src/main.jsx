@@ -328,6 +328,13 @@ function Navigation() {
 
 function App() {
   const [project, setProject] = useState(null);
+  useEffect(() => {
+    // Fragment navigation can run before React has mounted the target.
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const id = requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const reduced = useReducedMotion();
   useEffect(() => {
     if (reduced || subpage) return;

@@ -111,3 +111,4 @@ summary {padding:24px 0}
   .nav-links {font-size:10px}
   .hero-actions .button {font-size:12px}
 }
+::view-transition {pointer-events:none}
