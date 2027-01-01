@@ -155,3 +155,17 @@ summary {padding:24px 0}
   #brief select[name=service] {font-size:16px;padding-inline:4px}
   .deck-label {font-size:10px;letter-spacing:0}
 }
+.nav-links .short-name {display:none}
+@media(max-width:1180px) {
+  .nav-outbound {display:none}
+  .nav-links {gap:16px}
+}
+@media(max-width:880px) {
+  .nav-links {gap:0}
+}
+@media(max-width:540px) {
+  .nav-links .long-name {display:none}
+  .nav-links .short-name {display:inline}
+}
+@media(max-width:1040px) { .nav .experience-link {display:none} }
+@media(min-width:1181px) and (max-width:1260px) { .nav-links {gap:16px} }

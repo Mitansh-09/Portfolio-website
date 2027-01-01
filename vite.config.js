@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -23,13 +24,9 @@ export default defineConfig({
   base: '/Portfolio-website/',
   build: {
     rolldownOptions: {
-      input: {
-        undoweb: resolve(import.meta.dirname, 'src/projects/undoweb/index.html'),
-        queuewise: resolve(import.meta.dirname, 'src/projects/queuewise/index.html'),
-        sanskritenv: resolve(import.meta.dirname, 'src/projects/sanskritenv/index.html'),
-        home: resolve(import.meta.dirname, 'src/index.html'),
-        certifications: resolve(import.meta.dirname, 'src/certifications/index.html'),
-      },
+      input: readdirSync(resolve(import.meta.dirname, 'src'), {recursive:true})
+        .filter(file => file === 'index.html' || file.endsWith('/index.html'))
+        .map(file => resolve(import.meta.dirname, 'src', file)),
     },
     outDir: '../dist',
     emptyOutDir: true,

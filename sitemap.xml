@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mitansh.dev/</loc>
+  </url>
+  <url>
+    <loc>https://mitansh.dev/certifications/</loc>
+  </url>
+  <url>
+    <loc>https://mitansh.dev/projects/undoweb/</loc>
+  </url>
+  <url>
+    <loc>https://mitansh.dev/projects/queuewise/</loc>
+  </url>
+  <url>
+    <loc>https://mitansh.dev/projects/sanskritenv/</loc>
+  </url>
+  <url><loc>https://mitansh.dev/about/</loc></url>
+  <url><loc>https://mitansh.dev/blog/queuewise-tokens/</loc></url>
+  <url><loc>https://mitansh.dev/blog/undoweb-retries/</loc></url>
+  <url><loc>https://mitansh.dev/blog/sanskritenv-grading/</loc></url>
+  <url><loc>https://mitansh.dev/blog/visitor-pass/</loc></url>
+  <url><loc>https://mitansh.dev/blog/</loc></url>
+</urlset>

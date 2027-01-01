@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="-gEhU6MiR7Qu1F5Qu50sUM2ygSypZ6NHqycm3cKA0Dg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.palette = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f7f5ef';
+        }
+      } catch {}
+    </script>
+    <title>How SanskritEnv scores a reading · Mitansh Dev</title>
+    <meta name="description" content="The word agni can mean fire. In an Ayurvedic passage, a different interpretation may fit. How should a learning environment score that choice?" />
+    <meta property="og:title" content="How SanskritEnv scores a reading · Mitansh Dev" />
+    <meta property="og:description" content="The word agni can mean fire. In an Ayurvedic passage, a different interpretation may fit. How should a learning environment score that choice?" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mitansh.dev/blog/sanskritenv-grading/" />
+    <meta property="og:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mitansh Dev, Software Developer at Madras High Court, with UndoWeb, QueueWise and SanskritEnv screenshots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <link rel="canonical" href="https://mitansh.dev/blog/sanskritenv-grading/" />
+    <link rel="icon" href="/favicon.png?v=orange-mark" sizes="64x64" type="image/png" />
+    <link rel="stylesheet" href="/editorial.css" />
+  </head>
+  <body data-page="blog">
+    <div id="root">
+      </div>
+    <main class="shell editorial" id="main">
+      <article>
+      <header class="paper-head">
+      <a class="label" href="../">← Engineering blog</a>
+ <h1>How SanskritEnv scores a reading<span class="accent">.</span></h1>
+      <p class="lead">The word agni can mean fire. In an Ayurvedic passage, a different interpretation may fit. How should a learning environment score that choice?</p>
+ <p class="byline">Mitansh Dev &nbsp; / &nbsp; Applied AI &nbsp; / &nbsp; 1 min read</p>
+      </header>
+ <div class="reading">
+      <aside>
+      <p class="label">SanskritEnv</p>
+      <a href="#part-1">Start with the passage</a>
+      <a href="#part-2">Decide what earns a reward</a>
+      <a href="#part-3">Count the examples carefully</a>
+      <a class="case-link" href="../../projects/sanskritenv/">Case study ↗</a>
+      </aside>
+      <div class="prose">
+      <section id="part-1">
+      <h2>Start with the passage</h2>
+      <p>For the Meta PyTorch OpenEnv Hackathon, my team built a reinforcement learning environment around Sanskrit manuscripts. I worked on the scoring rules. One of the smallest tasks asks the agent to choose a word’s meaning from the surrounding passage.</p>
+      <p>Consider agni in a discussion of the three humours. In that context, metabolic fire is a plausible intended reading. An agent that always picks the most familiar dictionary meaning can miss the domain cue.</p>
+      </section>
+      <ol class="sequence">
+      <li><span class="label">01</span>6 task types</li>
+      <li><span class="label">02</span>150 episodes per task</li>
+      <li><span class="label">03</span>900 annotated episodes</li>
+      </ol>
+      <section id="part-2">
+      <h2>Decide what earns a reward</h2>
+      <p>In the glossary task, an observation contains a passage and a set of choices. The agent picks an answer. The grader compares it with the annotated answer and returns a reward. That ends the single-step episode.</p>
+      <p>This makes a wrong answer easy to investigate. I can look at the passage, the options and the annotation together. The score tells me whether the agent matched that annotation. It cannot establish that every other interpretation would be wrong in a scholarly discussion.</p>
+      </section>
+      <section id="part-3">
+      <h2>Count the examples carefully</h2>
+      <p>The dataset has six tasks, from glossary anchoring to a full manuscript session. Each has 150 unique hand-annotated episodes, giving us 900 base episodes.</p>
+      <p>The training code can pair those episodes with different seeds. That creates more training runs without creating more human annotations. Reporting the base count separately keeps the dataset size clear.</p>
+      </section>
+      <a class="source" href="https://github.com/Mitansh-09/Sanskrit-Env#dataset-statistics" target="_blank" rel="noopener noreferrer">Inspect the dataset notes ↗</a>
+ <a class="read-next" href="../visitor-pass/"><span class="label">Read next →</span>A visitor pass still has to reach the visitor</a>
+      </div>
+      </div>
+      </article>
+    </main>
+    <div id="end">
+      </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="-gEhU6MiR7Qu1F5Qu50sUM2ygSypZ6NHqycm3cKA0Dg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.palette = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f7f5ef';
+        }
+      } catch {}
+    </script>
+    <title>How two arrivals get different queue tokens · Mitansh Dev</title>
+    <meta name="description" content="An online booking and a walk-in reach the same queue together. How do you prove one actually waited for the other?" />
+    <meta property="og:title" content="How two arrivals get different queue tokens · Mitansh Dev" />
+    <meta property="og:description" content="An online booking and a walk-in reach the same queue together. How do you prove one actually waited for the other?" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mitansh.dev/blog/queuewise-tokens/" />
+    <meta property="og:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mitansh Dev, Software Developer at Madras High Court, with UndoWeb, QueueWise and SanskritEnv screenshots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <link rel="canonical" href="https://mitansh.dev/blog/queuewise-tokens/" />
+    <link rel="icon" href="/favicon.png?v=orange-mark" sizes="64x64" type="image/png" />
+    <link rel="stylesheet" href="/editorial.css" />
+  </head>
+  <body data-page="blog">
+    <div id="root">
+      </div>
+    <main class="shell editorial" id="main">
+      <article>
+      <header class="paper-head">
+      <a class="label" href="../">← Engineering blog</a>
+ <h1>How two arrivals get different queue tokens<span class="accent">.</span></h1>
+      <p class="lead">An online booking and a walk-in reach the same queue together. How do you prove one actually waited for the other?</p>
+ <p class="byline">Mitansh Dev &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; 1 min read</p>
+      </header>
+ <div class="reading">
+      <aside>
+      <p class="label">QueueWise</p>
+      <a href="#part-1">Two requests, one counter</a>
+      <a href="#part-2">Make the race visible</a>
+      <a href="#part-3">A different bug surfaced</a>
+      <a class="case-link" href="../../projects/queuewise/">Case study ↗</a>
+      </aside>
+      <div class="prose">
+      <section id="part-1">
+      <h2>Two requests, one counter</h2>
+      <p>A customer books online while a receptionist adds a walk-in. Both need the next number for the same service session. If each request reads the current counter before either saves its change, both can calculate the same answer.</p>
+      <p>In QueueWise, the session row is the point of coordination. The booking transaction takes a PostgreSQL row lock with <code>SELECT … FOR UPDATE</code> before assigning the next token. A second booking that tries to lock the same row waits for the first transaction to finish.</p>
+      </section>
+      <ol class="sequence">
+      <li><span class="label">01</span>Online transaction holds token 1</li>
+      <li><span class="label">02</span>Walk-in waits for the session lock</li>
+      <li><span class="label">03</span>After commit, the walk-in receives token 2</li>
+      </ol>
+      <section id="part-2">
+      <h2>Make the race visible</h2>
+      <p>Starting two requests in parallel can still give you a passing test by accident. The operating system might run them one after another. I wanted evidence that the second booking had actually been blocked.</p>
+      <p>The test holds the online transaction open after it gets token 1. It starts the walk-in on a separate connection and checks <code>pg_stat_activity</code> for a lock wait on that connection. Only after seeing that wait does it commit the first transaction.</p>
+<pre tabindex="0" aria-label="Lock wait check in PostgreSQL"><code>SELECT EXISTS (
+  SELECT 1 FROM pg_stat_activity
+  WHERE application_name = $1
+    AND wait_event_type = 'Lock'
+);</code></pre>
+<p>Here <code>$1</code> is the application name assigned to the walk-in connection. Filtering by that name keeps an unrelated lock wait from satisfying the test.</p>
+      </section>
+      <section id="part-3">
+      <h2>A different bug surfaced</h2>
+      <p>The test also exposed a constraint that rejected walk-ins without an account. A receptionist can register someone who has never signed in. The migration allows that case while keeping the account requirement for online bookings.</p>
+      <p>The final check reads both appointment rows and the counter. It expects token 1 with an account, token 2 without one, and a counter of 2. Checking all three tells me the queue recorded the right people as well as the right numbers.</p>
+      </section>
+      <a class="source" href="https://github.com/Mitansh-09/queuewise/blob/c9cf97f4d3b1e020cc00bf0011f7c4b84d4624dc/tests/token-allocation.test.mjs" target="_blank" rel="noopener noreferrer">Read the concurrency test ↗</a>
+ <a class="read-next" href="../undoweb-retries/"><span class="label">Read next →</span>The booking that survived a timeout</a>
+      </div>
+      </div>
+      </article>
+    </main>
+    <div id="end">
+      </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

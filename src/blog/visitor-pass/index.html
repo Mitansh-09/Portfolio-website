@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="-gEhU6MiR7Qu1F5Qu50sUM2ygSypZ6NHqycm3cKA0Dg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.palette = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f7f5ef';
+        }
+      } catch {}
+    </script>
+    <title>A visitor pass still has to reach the visitor · Mitansh Dev</title>
+    <meta name="description" content="The first project I worked on from development through launch changed how I decide whether a public-facing workflow is complete." />
+    <meta property="og:title" content="A visitor pass still has to reach the visitor · Mitansh Dev" />
+    <meta property="og:description" content="The first project I worked on from development through launch changed how I decide whether a public-facing workflow is complete." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mitansh.dev/blog/visitor-pass/" />
+    <meta property="og:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mitansh Dev, Software Developer at Madras High Court, with UndoWeb, QueueWise and SanskritEnv screenshots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <link rel="canonical" href="https://mitansh.dev/blog/visitor-pass/" />
+    <link rel="icon" href="/favicon.png?v=orange-mark" sizes="64x64" type="image/png" />
+    <link rel="stylesheet" href="/editorial.css" />
+  </head>
+  <body data-page="blog">
+    <div id="root">
+      </div>
+    <main class="shell editorial" id="main">
+      <article>
+      <header class="paper-head">
+      <a class="label" href="../">← Engineering blog</a>
+ <h1>A visitor pass still has to reach the visitor<span class="accent">.</span></h1>
+      <p class="lead">The first project I worked on from development through launch changed how I decide whether a public-facing workflow is complete.</p>
+ <p class="byline">Mitansh Dev &nbsp; / &nbsp; Public software &nbsp; / &nbsp; 1 min read</p>
+      </header>
+ <div class="reading">
+      <aside>
+      <p class="label">e-Visitor Pass</p>
+      <a href="#part-1">Before the launch</a>
+      <a href="#part-2">After people started using it</a>
+      <a href="#part-3">The same question in search</a>
+      </aside>
+      <div class="prose">
+      <section id="part-1">
+      <h2>Before the launch</h2>
+      <p>I helped the Phase 3 eCourts team at Madras High Court ship the online one-day visitor pass application. A visitor can enter details before arriving at court. The form shows the case or appointment fields relevant to the purpose of the visit.</p>
+      <p>That made the purpose of the visit a useful starting point for testing. For each choice, I could ask which details a visitor would have available and which fields the form should ask them to complete.</p>
+      </section>
+      <ol class="sequence">
+      <li><span class="label">01</span>Submit the application</li>
+      <li><span class="label">02</span>Check delivery to a test inbox</li>
+      <li><span class="label">03</span>Open the pass as a visitor would</li>
+      </ol>
+      <section id="part-2">
+      <h2>After people started using it</h2>
+      <p>After deployment, I worked on critical bugs, including a failure that prevented pass emails from reaching visitors. A person could finish their part of the process and still be waiting for the thing they needed.</p>
+      <p>That experience changed the last step of my own checklist. For an email-based workflow, I want to verify that a test recipient can find the message, open it and use the information it contains. A confirmation on the website covers only part of that journey.</p>
+      </section>
+      <section id="part-3">
+      <h2>The same question in search</h2>
+      <p>I now work on the Document Management System. In one pagination check, going to the second page changed the results while the URL still pointed to the first. I documented the mismatch and recommended keeping the address in sync.</p>
+      <p>In both situations the useful test happens after the click. Open the email. Reload the page. Share the link. Those are small actions, but they reveal whether the result survives the next thing a person does.</p>
+      </section>
+      <a class="source" href="https://mhc.tn.gov.in/judis/clists/clists-madras/causelists/pdf/cause_03122026.pdf#page=7" target="_blank" rel="noopener noreferrer">Official launch notice ↗</a>
+ <a class="read-next" href="../queuewise-tokens/"><span class="label">Read next →</span>How two arrivals get different queue tokens</a>
+      </div>
+      </div>
+      </article>
+    </main>
+    <div id="end">
+      </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

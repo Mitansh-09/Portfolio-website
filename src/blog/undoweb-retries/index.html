@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="-gEhU6MiR7Qu1F5Qu50sUM2ygSypZ6NHqycm3cKA0Dg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.palette = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f7f5ef';
+        }
+      } catch {}
+    </script>
+    <title>The booking that survived a timeout · Mitansh Dev</title>
+    <meta name="description" content="A shuttle reservation returns HTTP 504. Before offering a retry, UndoWeb has to answer a harder question. Did the booking go through?" />
+    <meta property="og:title" content="The booking that survived a timeout · Mitansh Dev" />
+    <meta property="og:description" content="A shuttle reservation returns HTTP 504. Before offering a retry, UndoWeb has to answer a harder question. Did the booking go through?" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://mitansh.dev/blog/undoweb-retries/" />
+    <meta property="og:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mitansh Dev, Software Developer at Madras High Court, with UndoWeb, QueueWise and SanskritEnv screenshots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <link rel="canonical" href="https://mitansh.dev/blog/undoweb-retries/" />
+    <link rel="icon" href="/favicon.png?v=orange-mark" sizes="64x64" type="image/png" />
+    <link rel="stylesheet" href="/editorial.css" />
+  </head>
+  <body data-page="blog">
+    <div id="root">
+      </div>
+    <main class="shell editorial" id="main">
+      <article>
+      <header class="paper-head">
+      <a class="label" href="../">← Engineering blog</a>
+ <h1>The booking that survived a timeout<span class="accent">.</span></h1>
+      <p class="lead">A shuttle reservation returns HTTP 504. Before offering a retry, UndoWeb has to answer a harder question. Did the booking go through?</p>
+ <p class="byline">Mitansh Dev &nbsp; / &nbsp; Reliability &nbsp; / &nbsp; 1 min read</p>
+      </header>
+ <div class="reading">
+      <aside>
+      <p class="label">UndoWeb</p>
+      <a href="#part-1">A timeout leaves a question open</a>
+      <a href="#part-2">Keep the request ID</a>
+      <a href="#part-3">Check what was saved</a>
+      <a class="case-link" href="../../projects/undoweb/">Case study ↗</a>
+      </aside>
+      <div class="prose">
+      <section id="part-1">
+      <h2>A timeout leaves a question open</h2>
+      <p>In my trip recovery demo, a hotel confirms, a museum declines and a shuttle request times out. All three providers are simulated. The shuttle is the interesting one because it can record the booking before the client receives a response.</p>
+      <p>If the browser treats a missing response as a rejection and sends a fresh booking, the traveller could end up with two reservations. The first thing the interface needs to communicate is uncertainty.</p>
+      </section>
+      <ol class="sequence">
+      <li><span class="label">01</span>Create → 504 timeout</li>
+      <li><span class="label">02</span>Status lookup → confirmed</li>
+      <li><span class="label">03</span>Retry → same reservation</li>
+      </ol>
+      <section id="part-2">
+      <h2>Keep the request ID</h2>
+      <p>UndoWeb assigns a stable ID to the booking attempt. In the mixed failure scenario, the transport provider returns a 504 on create. A status lookup with that same ID finds a confirmed reservation.</p>
+      <p>The recovery screen can now show the traveller which bookings exist. They can keep the confirmed reservations or review a cancellation. The $276 refund shown in that review belongs to the simulation.</p>
+      </section>
+      <section id="part-3">
+      <h2>Check what was saved</h2>
+      <p>A successful retry response alone would leave a gap in the test. The provider could return the expected response while also writing a duplicate.</p>
+      <p>The retry test submits create again with the original ID. It compares the whole response with the confirmed booking, then reads the provider’s stored records. The file must contain exactly one entry for that ID. The two assertions check different things.</p>
+<pre tabindex="0" aria-label="Simplified JavaScript retry assertions"><code>assert.deepEqual(await retry.json(), original);
+assert.deepEqual(storedBookings, {
+  [requestId]: original
+});</code></pre>
+<p>Here <code>storedBookings</code> is the parsed file from a fresh test directory. In a shared database I’d scope the check to the booking attempt, since other people’s reservations would be present too.</p>
+      </section>
+      <a class="source" href="https://github.com/Mitansh-09/UndoWeb/blob/main/tests/booking-retry.test.mjs" target="_blank" rel="noopener noreferrer">Read the retry test ↗</a>
+ <a class="read-next" href="../sanskritenv-grading/"><span class="label">Read next →</span>How SanskritEnv scores a reading</a>
+      </div>
+      </div>
+      </article>
+    </main>
+    <div id="end">
+      </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

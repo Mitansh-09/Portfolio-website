@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="-gEhU6MiR7Qu1F5Qu50sUM2ygSypZ6NHqycm3cKA0Dg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.palette = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f7f5ef';
+        }
+      } catch {}
+    </script>
+    <title>Engineering blog · Mitansh Dev</title>
+    <meta name="description" content="Notes from Mitansh Dev on concurrency, booking recovery, Sanskrit manuscript grading and launching public-facing software." />
+    <meta property="og:title" content="Engineering blog · Mitansh Dev" />
+    <meta property="og:description" content="Notes from Mitansh Dev on concurrency, booking recovery, Sanskrit manuscript grading and launching public-facing software." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mitansh.dev/blog/" />
+    <meta property="og:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mitansh Dev, Software Developer at Madras High Court, with UndoWeb, QueueWise and SanskritEnv screenshots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mitansh.dev/portfolio-preview.jpg?v=projects" />
+    <link rel="canonical" href="https://mitansh.dev/blog/" />
+    <link rel="icon" href="/favicon.png?v=orange-mark" sizes="64x64" type="image/png" />
+    <link rel="stylesheet" href="/editorial.css" />
+  </head>
+  <body data-page="blog">
+    <div id="root">
+      </div>
+    <main class="shell editorial" id="main">
+ <header class="paper-head">
+      <p class="label">Engineering blog &nbsp; / &nbsp; Mitansh Dev</p>
+ <h1>Field notes<span class="accent">.</span></h1>
+      <p class="lead">What I learned building, testing and shipping software.</p>
+      </header>
+ <a class="post-row" href="queuewise-tokens/"><span class="label">01 &nbsp; / &nbsp; PostgreSQL</span>
+      <div>
+      <h2>How two arrivals get different queue tokens</h2>
+      <p>An online booking and a walk-in reach the same queue together. How do you prove one actually waited for the other?</p>
+      </div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="post-row" href="undoweb-retries/"><span class="label">02 &nbsp; / &nbsp; Reliability</span>
+      <div>
+      <h2>The booking that survived a timeout</h2>
+      <p>A shuttle reservation returns HTTP 504. Before offering a retry, UndoWeb has to answer a harder question. Did the booking go through?</p>
+      </div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="post-row" href="sanskritenv-grading/"><span class="label">03 &nbsp; / &nbsp; Applied AI</span>
+      <div>
+      <h2>How SanskritEnv scores a reading</h2>
+      <p>The word agni can mean fire. In an Ayurvedic passage, a different interpretation may fit. How should a learning environment score that choice?</p>
+      </div><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="post-row" href="visitor-pass/"><span class="label">04 &nbsp; / &nbsp; Public software</span>
+      <div>
+      <h2>A visitor pass still has to reach the visitor</h2>
+      <p>The first project I worked on from development through launch changed how I decide whether a public-facing workflow is complete.</p>
+      </div><span class="arrow" aria-hidden="true">↗</span></a>
+    </main>
+    <div id="end">
+      </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

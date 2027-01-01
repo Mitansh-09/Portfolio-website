@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import * as motion from 'framer-motion/m';
 import { MotionConfig, LayoutGroup, LazyMotion, useReducedMotion } from 'framer-motion';
@@ -21,7 +22,8 @@ const certifications = home + 'certifications/';
 const onCertifications = document.body.dataset.page === 'certifications';
 
 const caseProject = projects.find(item => item.id === document.body.dataset.page);
-const subpage = onCertifications || Boolean(caseProject);
+const editorialFooter = document.getElementById('end');
+const subpage = Boolean(editorialFooter) || onCertifications || Boolean(caseProject);
 
 function Resume({ compact = false }) {
   return <Magnet className={compact ? 'resume' : 'resume button'} href={asset('Mitansh-Dev-Resume.pdf')}
@@ -312,14 +314,14 @@ function Navigation() {
     <nav className="shell nav" aria-label="Main navigation">
       <a href={subpage ? home : "#top"} className="wordmark">mitansh<span>.</span>dev</a>
       <div className="nav-links">
-        {['Work', 'Services', 'Experience', 'Certifications', 'Contact'].map(label => {
+        {['Work', 'Services', 'Experience', 'About', 'Blog', 'Certifications', 'Contact'].map(label => {
           const id = label.toLowerCase();
-          const isPage = id === 'certifications';
-          const current = isPage ? onCertifications : caseProject ? id === "work" : active === id;
+          const isPage = ['certifications','blog','about'].includes(id);
+          const current = isPage ? document.body.dataset.page === id : caseProject ? id === "work" : active === id;
           const section = subpage && id !== 'contact' ? home + '#' + id : '#' + id;
-          return <a key={id} href={isPage ? certifications : section}
+          return <a key={id} className={id === "experience" ? "experience-link" : undefined} href={isPage ? home + id + '/' : section}
             aria-current={current ? (isPage ? 'page' : 'location') : undefined}>
-            {label}
+            {isPage && id === 'certifications' ? <><span className="long-name">Certifications</span><span className="short-name">Certs</span></> : label}
             {current && <motion.i layoutId="active-section" />}
           </a>;
         })}
@@ -333,6 +335,19 @@ function Navigation() {
     <motion.div className="nav-rule" animate={{ opacity: compact ? 1 : 0 }} />
     <div className="scroll-progress" aria-hidden="true" />
   </motion.header>;
+}
+
+function Footer() {
+  return (
+    <footer id="contact" className="contact-band">
+      <div className="shell contact">
+        <h2><Reveal>Let’s talk<span className="accent">.</span></Reveal></h2>
+        <Outbound href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`} className="email">{email}</Outbound>
+        <div className="footer-links"><a href={home + "#experience"}>Experience</a><a href={home + "about/"}>About</a><a href={home + "blog/"}>Blog</a><Outbound href={github}>GitHub</Outbound><Outbound href={linkedin}>LinkedIn</Outbound><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+        <p className="footer-name">Mitansh Dev · Chennai, India</p>
+      </div>
+    </footer>
+  );
 }
 
 function App() {
@@ -378,22 +393,15 @@ function App() {
     <a href="#main" className="skip-link">Skip to content</a>
     <div id="top" aria-hidden="true" />
     <Navigation />
-    <main id="main">
+    {!editorialFooter && <main id="main">
       {caseProject ? <CaseStudy project={caseProject} /> : onCertifications ? <Credentials /> : <>
         <Hero />
         <Work onDetails={setProject} />
         <Services email={email} />
         <Experience />
       </>}
-    </main>
-    <footer id="contact" className="contact-band">
-      <div className="shell contact">
-        <h2><Reveal>Let’s talk<span className="accent">.</span></Reveal></h2>
-        <Outbound href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`} className="email">{email}</Outbound>
-        <div className="footer-links"><Outbound href={github}>GitHub</Outbound><Outbound href={linkedin}>LinkedIn</Outbound><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
-        <p className="footer-name">Mitansh Dev · Chennai, India</p>
-      </div>
-    </footer>
+    </main>}
+    {editorialFooter ? createPortal(<Footer />, editorialFooter) : <Footer />}
     <ProjectDialog project={project} onClose={() => setProject(null)} />
   </>;
 }
