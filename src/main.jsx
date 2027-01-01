@@ -9,6 +9,8 @@ import { archive, projects } from './projects';
 import './style.css';
 import Architecture from './Architecture';
 import './cases.css';
+import Services from './Services';
+import './studio.css';
 import Credentials from './Credentials';
 
 const asset = (name) => import.meta.env.BASE_URL + name;
@@ -125,7 +127,7 @@ function Hero() {
       <h1><Reveal>Mitansh</Reveal> <Reveal>Dev<span className="accent">.</span></Reveal></h1>
       <p>Software Developer at <strong>Madras High Court.</strong> I build public-facing judicial software, resilient web systems and applied AI tools.</p>
       <div className="hero-actions">
-        <Magnet className="button primary" href="#work">Explore work ↘</Magnet>
+        <Magnet className="button primary" href="#services">Start a project ↘</Magnet>
         <Resume />
       </div>
     </div>
@@ -250,12 +252,20 @@ function Experience() {
 }
 
 function ThemeToggle() {
-  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
+  const [light, setLight] = useState(() => document.documentElement.dataset.palette === 'light');
 
+  useEffect(() => {
+    const sync = () => setLight(document.documentElement.dataset.palette === 'light');
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {attributes:true, attributeFilter:['data-palette']});
+    sync();
+    return () => observer.disconnect();
+  }, []);
   function toggleTheme() {
+    document.documentElement.dataset.manual = 'true';
     const nextLight = !light;
     const theme = nextLight ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.palette = theme;
     document.querySelector('meta[name="theme-color"]').content = nextLight ? '#f7f5ef' : '#0a0a0a';
     try {
       localStorage.setItem('portfolio-theme', theme);
@@ -275,7 +285,7 @@ function Navigation() {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
     if (subpage) return;
-    const sections = ['work', 'experience', 'contact'].map(id => document.getElementById(id));
+    const sections = ['work', 'services', 'experience', 'contact'].map(id => document.getElementById(id));
     function update() {
       setCompact(window.scrollY > 48);
       const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -293,7 +303,7 @@ function Navigation() {
     <nav className="shell nav" aria-label="Main navigation">
       <a href={subpage ? home : "#top"} className="wordmark">mitansh<span>.</span>dev</a>
       <div className="nav-links">
-        {['Work', 'Experience', 'Certifications', 'Contact'].map(label => {
+        {['Work', 'Services', 'Experience', 'Certifications', 'Contact'].map(label => {
           const id = label.toLowerCase();
           const isPage = id === 'certifications';
           const current = isPage ? onCertifications : caseProject ? id === "work" : active === id;
@@ -343,6 +353,7 @@ function App() {
       {caseProject ? <CaseStudy project={caseProject} /> : onCertifications ? <Credentials /> : <>
         <Hero />
         <Work onDetails={setProject} />
+        <Services email={email} />
         <Experience />
       </>}
     </main>

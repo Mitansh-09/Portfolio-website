@@ -19,7 +19,7 @@
   background: var(--page);
   color: var(--ink);
 }
-:root[data-theme="light"] {
+:root[data-palette="light"] {
   color-scheme: light;
   --page: #f7f5ef;
   --panel: #eeebe2;

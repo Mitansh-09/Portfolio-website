@@ -13,22 +13,35 @@ export function setupScroll() {
   });
   lenis.on('scroll', ScrollTrigger.update);
   const context = gsap.context(() => {
-    const hero = gsap.to('.model svg > g', {
-      rotation: 58, transformOrigin: '50% 50%', ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+    const root = document.documentElement;
+    let automatic = true;
+    try { automatic = !localStorage.getItem('portfolio-theme'); } catch {}
+    let requested = root.dataset.palette === "light";
+    function dawn(light) {
+      if (!automatic || root.dataset.manual) return;
+      const apply = () => {
+        if(root.dataset.manual) return;
+        root.dataset.palette = light ? 'light' : 'dark';
+        document.querySelector('meta[name="theme-color"]').content = light ? '#f7f5ef' : '#0a0a0a';
+      };
+      if (requested === light) return;
+      requested = light;
+      if (document.startViewTransition) document.startViewTransition(apply).ready.catch(() => {});
+      else apply();
+    }
+    ScrollTrigger.create({
+      trigger:'#services', start:'top 64%',
+      onEnter:()=>dawn(true), onLeaveBack:()=>dawn(false),
+      onRefresh:self=>dawn(self.progress > 0)
     });
-    const instrument = document.querySelector('.instrument');
-    const pause = new MutationObserver(() => {
-      if (instrument.dataset.paused === 'true') hero.scrollTrigger.disable(false);
-      else hero.scrollTrigger.enable();
+    gsap.to('.stage canvas', { yPercent:6, ease:'none',
+      scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
     });
-    pause.observe(instrument, { attributes: true, attributeFilter: ['data-paused'] });
-    if (instrument.dataset.paused === 'true') hero.scrollTrigger.disable(false);
     gsap.from('.index', {
       y: 28, rotation: -.65, transformOrigin: 'left top', ease: 'none',
       scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'top 45%', scrub: true },
     });
-    return () => pause.disconnect();
+
   });
   const observer = new ResizeObserver(() => ScrollTrigger.refresh());
   observer.observe(document.querySelector('main'));
